@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>1stCRM 홈페이지·AI</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: 고객용 서비스 랜딩. 옅은 파랑 첫 화면 → 고민 6가지 → [1 홈페이지 제작] 왜 1stCRM인가(남색 띠, 비교표) → 제작 내용(소개 + 제작비에 들어 있는 것) → 등급별 제작비 카드 3장(전체 폭) → 모든 등급 공통 월 유지보수(옅은 파랑 블록) → [2 AI 서비스] 상품 카드 3장(상담봇 파랑·문자 자동화 초록·콘텐츠 보라, 사양에 요금제별 한도) → 월 요금제 → 시작 4단계(상담 → 계약 → 제작·설정 후 확인 → 첫 달) → 자주 묻는 질문 → 상담 안내. 1stCRM 요금 안내 페이지와 같은 색·서체 */
+:root{
+  --paper:#F7F8FA; --surface:#FFFFFF; --ink:#191F28; --body:#333D4B; --muted:#4E5968; --faint:#8B95A1;
+  --line:#E5E8EB; --line2:#D1D6DB; --blue:#2E8FFF; --blue-d:#1A6FE0; --blue-t:#1567D3; --tint:#E8F3FF; --fill:#1A6FE0; --fill-h:#1567D3;
+  --navy:#191F28; --navy-2:#232B36; --navy-line:#333D4B; --on-navy:#FFFFFF; --on-navy-m:#B0B8C1; --on-navy-a:#7DB8FF; --on-blue:#FFFFFF;
+  --ok:#0F7A54; --ok-t:#E3F5EC; --err:#C62828; --vio:#6B3FC9; --vio-t:#F0EAFC;
+  --shadow:0 1px 2px rgba(25,31,40,.06),0 10px 28px rgba(25,31,40,.10);
+  --sans:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif; --r:8px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0E1116; --surface:#171B22; --ink:#F2F4F6; --body:#D1D6DB; --muted:#9AA3AE; --faint:#6B7684;
+  --line:#2A303A; --line2:#3A424E; --blue:#4C9DFF; --blue-d:#7DB6FF; --blue-t:#8CC0FF; --tint:#132238; --fill:#4C9DFF; --fill-h:#7DB6FF;
+  --navy:#1A2433; --navy-2:#222E40; --navy-line:#34425A; --on-navy:#F2F4F6; --on-navy-m:#A9B4C2; --on-navy-a:#8CC0FF; --on-blue:#0E1116;
+  --ok:#5FD3A0; --ok-t:#12301F; --err:#FF8A80; --vio:#C3A6FF; --vio-t:#231A3A;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.4); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0E1116; --surface:#171B22; --ink:#F2F4F6; --body:#D1D6DB; --muted:#9AA3AE; --faint:#6B7684;
+  --line:#2A303A; --line2:#3A424E; --blue:#4C9DFF; --blue-d:#7DB6FF; --blue-t:#8CC0FF; --tint:#132238; --fill:#4C9DFF; --fill-h:#7DB6FF;
+  --navy:#1A2433; --navy-2:#222E40; --navy-line:#34425A; --on-navy:#F2F4F6; --on-navy-m:#A9B4C2; --on-navy-a:#8CC0FF; --on-blue:#0E1116;
+  --ok:#5FD3A0; --ok-t:#12301F; --err:#FF8A80; --vio:#C3A6FF; --vio-t:#231A3A;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.4); color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--body);font-family:var(--sans);font-size:16.5px;line-height:1.7;word-break:keep-all;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{color:var(--ink);margin:0;text-wrap:balance;letter-spacing:-.02em}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+a{color:var(--blue-t)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--blue-t);outline-offset:3px}
+
+/* 버튼 */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:var(--r);font-size:16px;font-weight:700;text-decoration:none;border:1px solid var(--line2);color:var(--ink);background:var(--surface);white-space:nowrap}
+.btn:hover{border-color:var(--blue);color:var(--blue-t)}
+.btn.primary{background:var(--fill);border-color:var(--fill);color:var(--on-blue)}
+.btn.primary:hover{background:var(--fill-h);border-color:var(--fill-h);color:var(--on-blue)}
+.btn.sm{min-height:40px;padding:0 16px;font-size:14.5px}
+
+/* 첫 화면 */
+.hero{background:var(--tint);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.nav{display:flex;align-items:center;gap:28px;padding-block:18px}
+.logo{display:inline-flex;color:var(--blue);margin-right:auto;padding-block:6px}
+.logo svg{height:22px;width:auto;display:block}
+.nav ul{display:flex;gap:24px;font-size:15px}
+.nav ul a{color:var(--muted);text-decoration:none;white-space:nowrap}
+.nav ul a:hover{color:var(--ink)}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center;padding-block:48px 88px}
+.hero-txt{display:flex;flex-direction:column;align-items:flex-start;gap:20px;min-width:0}
+.eyebrow{font-size:15px;font-weight:700;color:var(--blue-t)}
+.hero h1{font-size:48px;line-height:1.25;font-weight:800;letter-spacing:-.035em}
+.hero h1 em{font-style:normal;color:var(--blue-t)}
+.lede{font-size:18px;color:var(--muted);max-width:32em}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+
+/* 예시 화면 */
+.mock{position:relative;display:flex;flex-direction:column;min-width:0;padding-top:28px}
+.mock-lab{position:absolute;top:0;right:0;font-size:12.5px;font-weight:600;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);min-width:0}
+.card-h{display:flex;align-items:center;gap:8px;padding:13px 18px;border-bottom:1px solid var(--line);font-size:14px}
+.card-h b{color:var(--ink);font-weight:700}
+.card-h .t{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
+.live{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
+.chat{width:90%}
+.msgs{display:flex;flex-direction:column;gap:10px;padding:16px 18px 18px}
+.m{max-width:86%;font-size:14.5px;line-height:1.55;padding:10px 14px;border-radius:14px}
+.m.pt{align-self:flex-end;background:var(--fill);color:var(--on-blue);border-bottom-right-radius:4px}
+.m.bot{align-self:flex-start;background:var(--paper);color:var(--body);border-bottom-left-radius:4px}
+.got{align-self:center;font-size:12.5px;font-weight:700;color:var(--ok);background:var(--ok-t);border-radius:999px;padding:3px 10px}
+.pipe{align-self:center;display:flex;flex-direction:column;align-items:center;gap:4px;padding-block:8px;font-size:13px;font-weight:700;color:var(--blue-t)}
+.pipe::before,.pipe::after{content:"";width:2px;height:14px;background:var(--blue)}
+.chart{width:90%;align-self:flex-end}
+.new{margin-left:auto;font-size:12px;font-weight:700;color:var(--on-blue);background:var(--fill);border-radius:999px;padding:2px 9px}
+.chart dl{margin:0;padding:4px 18px}
+.chart dl div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.chart dl div:last-child{border-bottom:0}
+.chart dt{color:var(--muted)}
+.chart dd{margin:0;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.next{margin:0 18px 16px;padding:10px 12px;border-radius:var(--r);background:var(--tint);font-size:13.5px;color:var(--body)}
+.next b{color:var(--blue-t);margin-right:6px}
+
+/* 섹션 공통 */
+.blk{padding-block:96px}
+.blk.alt{background:var(--surface);border-block:1px solid var(--line)}
+.blk > .wrap,.band > .wrap{display:flex;flex-direction:column;gap:40px}
+.sec-head{display:flex;flex-direction:column;gap:10px;max-width:700px}
+.sec-head.c{align-self:center;text-align:center;align-items:center}
+.k{font-size:15px;font-weight:700;color:var(--blue-t)}
+.sec-head h2{font-size:32px;line-height:1.35;font-weight:800}
+.sec-head p{font-size:17px;color:var(--muted)}
+
+/* 묶음 머리 */
+.part{background:var(--tint);border-block:1px solid var(--line)}
+.part .wrap{display:flex;align-items:center;gap:18px;padding-block:28px}
+.pn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--fill);color:var(--on-blue);font-size:20px;font-weight:800;flex:none}
+.pt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pt b{font-size:24px;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.3}
+.pt span{font-size:15.5px;color:var(--muted)}
+
+/* 고민 */
+.pain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}
+.pain li{display:flex;flex-direction:column;gap:8px;padding-top:18px;border-top:2px solid var(--ink);min-width:0}
+.pain b{font-size:17px;line-height:1.45;color:var(--ink);font-weight:700}
+.pain span{font-size:15px;color:var(--muted)}
+
+/* 환자 여정 */
+.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.prod{--pa:var(--blue-t);--pt:var(--tint);background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--pa);border-radius:12px;padding:26px 24px;display:flex;flex-direction:column;gap:14px;min-width:0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.prod[data-p="sms"]{--pa:var(--ok);--pt:var(--ok-t)}
+.prod[data-p="content"]{--pa:var(--vio);--pt:var(--vio-t)}
+.prod-h{display:flex;align-items:center;gap:14px}
+.prod-ic{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:var(--pt);color:var(--pa)}
+.prod-n{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.prod h3{font-size:21px;font-weight:800;line-height:1.35}
+.where{font-size:12.5px;font-weight:700;color:var(--pa,var(--blue-t));background:var(--pt,var(--tint));border-radius:999px;padding:2px 10px}
+.prod .hook{font-size:17px;font-weight:800;color:var(--pa);letter-spacing:-.01em;line-height:1.45}
+.prod .desc{font-size:15.5px;color:var(--body)}
+.prod .ticks{grid-template-columns:1fr;gap:8px}
+.prod .ticks li{font-size:15px}
+.prod .ticks li::before{background:var(--pt)}
+.prod .ticks li::after{border-color:var(--pa)}
+/* 대표 이미지 자리(IMG): 스크린샷이 정해지면 <img>로 바꿈 */
+.ph{display:grid;place-content:center;justify-items:center;gap:6px;width:100%;aspect-ratio:16/10;padding:16px;min-width:0;border:1.5px dashed var(--line2);border-color:color-mix(in srgb,var(--pa,var(--blue-t)) 45%,transparent);border-radius:10px;background:var(--pt,var(--tint));color:var(--pa,var(--blue-t));text-align:center}
+.ph b{font-size:22px;font-weight:800;letter-spacing:.14em;line-height:1}
+.ph span{font-size:13px;font-weight:600}
+.spec{margin:auto 0 0;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.spec div{display:flex;flex-direction:column;gap:1px}
+.spec dt{font-size:13px;font-weight:700;color:var(--muted)}
+.spec dd{margin:0;font-size:14.5px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.spec dd small{display:block;font-size:12.5px;font-weight:500;color:var(--muted)}
+.soon{font-size:12px;font-weight:700;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:2px 9px;white-space:nowrap;letter-spacing:0}
+.ticks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;max-width:44em}
+.ticks li{position:relative;padding-left:26px;font-size:15.5px;color:var(--ink);min-width:0}
+.ticks li::before{content:"";position:absolute;left:0;top:.36em;width:17px;height:17px;border-radius:50%;background:var(--tint)}
+.ticks li::after{content:"";position:absolute;left:6px;top:calc(.36em + 3px);width:5px;height:9px;border:solid var(--blue-t);border-width:0 2px 2px 0;transform:rotate(45deg)}
+
+/* 한도 공통 규칙 */
+.limits{display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 24px;min-width:0}
+.limits h3{font-size:16px;font-weight:800;color:var(--ink)}
+.limits ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 32px;list-style:disc;padding-left:18px;margin:0}
+.limits li{font-size:14.5px;color:var(--body);line-height:1.6;min-width:0}
+/* 정해지지 않은 내용 자리 표시 */
+.tbd{display:inline-block;font-size:14px;font-weight:700;color:var(--blue-t);background:var(--tint);border:1.5px dashed var(--line2);border-color:color-mix(in srgb,var(--blue-t) 45%,transparent);border-radius:8px;padding:4px 12px}
+
+/* 차트 연동 띠 */
+.band{background:var(--navy);padding-block:96px}
+.band .k{color:var(--on-navy-a)}
+.band h2{color:var(--on-navy)}
+.band .sec-head p{color:var(--on-navy-m)}
+.vs{display:flex;flex-direction:column;border:1px solid var(--navy-line);border-radius:12px;overflow:hidden}
+.vs-row{display:grid;grid-template-columns:170px minmax(0,1fr) minmax(0,1fr)}
+.vs-row > *{padding:18px 22px;border-top:1px solid var(--navy-line);min-width:0;font-size:15.5px}
+.vs-row:first-child > *{border-top:0}
+.vs-head > *{font-size:14px;font-weight:700;color:var(--on-navy-m);background:var(--navy-2)}
+.vs-row b{color:var(--on-navy);font-weight:700}
+.vs-row .them{color:var(--on-navy-m)}
+.vs-row .us{color:var(--on-navy);background:var(--navy-2);font-weight:500}
+.vs-row.vs-head .us{background:var(--fill);color:var(--on-blue);font-weight:700}
+.band .small{font-size:14px;color:var(--on-navy-m)}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.why li{display:flex;flex-direction:column;gap:8px;padding:22px;border:1px solid var(--navy-line);border-radius:var(--r);background:var(--navy-2);min-width:0}
+.why b{font-size:17px;line-height:1.4;color:var(--on-navy)}
+.why span{font-size:15px;color:var(--on-navy-m)}
+.vs-wrap{display:flex;flex-direction:column;gap:14px;min-width:0}
+.vs-t{font-size:17px;font-weight:700;color:var(--on-navy)}
+.band .ph{background:var(--navy-2);border-color:color-mix(in srgb,var(--on-navy-a) 45%,transparent);color:var(--on-navy-a)}
+.ph-wide{aspect-ratio:12/5}
+
+/* 홈페이지 제작 */
+.home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;align-items:start}
+.home-l{display:flex;flex-direction:column;gap:32px;min-width:0}
+.home-r{display:flex;flex-direction:column;gap:14px;min-width:0}
+.ph-home{aspect-ratio:auto;min-height:320px;align-self:stretch}
+.home-r .ticks{grid-template-columns:1fr}
+.tiers-wrap{display:flex;flex-direction:column;gap:20px;min-width:0}
+.tiers-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.tiers-h h3{font-size:22px;font-weight:800}
+.tiers-h p{font-size:15px;color:var(--muted)}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;min-width:0}
+.tier{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:28px 26px;display:flex;flex-direction:column;gap:14px;min-width:0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.tier.pick{border:2px solid var(--blue);padding:27px 25px}
+.tier .top{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.tier h3{font-size:20px;font-weight:800;margin-right:auto}
+.tier .price{flex-wrap:wrap}
+.tier .price b{font-size:40px}
+.tier .price span{font-size:17px}
+.tier .d{font-size:15px;color:var(--body)}
+.tier .inst{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.tier .sub{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tier .pay-btn{margin-top:0}
+.pay-btn{align-self:flex-start;margin-top:6px;font:inherit;font-size:14px;font-weight:700;color:var(--blue-t);background:var(--tint);border:0;border-radius:999px;padding:7px 14px;cursor:pointer}
+.pay-btn:hover{text-decoration:underline}
+.pay-btn:focus-visible,.pay-x:focus-visible{outline:2px solid var(--blue-t);outline-offset:3px}
+dialog.pay{width:min(640px,calc(100% - 32px));max-height:calc(100% - 32px);padding:0;border:0;border-radius:12px;background:var(--surface);color:var(--body);box-shadow:var(--shadow)}
+dialog.pay::backdrop{background:rgba(14,17,22,.55)}
+.pay-in{display:flex;flex-direction:column;gap:16px;padding:26px}
+.pay-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.pay-h h3{font-size:20px;font-weight:800}
+.pay-h p{font-size:14.5px;color:var(--muted);margin-top:2px}
+.pay-x{font:inherit;font-size:14px;font-weight:700;color:var(--muted);background:transparent;border:1px solid var(--line2);border-radius:var(--r);padding:6px 12px;cursor:pointer;flex:none}
+.pay-tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+.pay table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+.pay th,.pay td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.pay th:first-child,.pay td:first-child{text-align:left;color:var(--muted);font-weight:500}
+.pay thead th{background:var(--paper);color:var(--ink);font-weight:700;font-size:14px}
+.pay tbody tr:last-child td{border-bottom:0}
+.pay tfoot td{border-bottom:1px solid var(--line)}
+.pay tfoot tr:first-child td{border-top:2px solid var(--line2)}
+.pay tfoot tr:last-child td{border-bottom:0}
+.pay tr.up td{background:var(--paper);color:var(--ink);font-weight:600}
+.pay tr.up td:first-child{color:var(--ink);font-weight:700}
+.pay tr.up td[colspan] span{display:block;font-size:12.5px;font-weight:500;color:var(--muted)}
+.pay tr.up td[colspan]{text-align:center}
+.pay tr.sum td,.pay tr.sum td:first-child{font-weight:800;color:var(--ink);background:var(--tint)}
+.pay ul{list-style:disc;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
+.pay-form{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 16px;background:var(--paper);border-radius:var(--r)}
+.pay-form label{font-size:15px;font-weight:700;color:var(--ink)}
+.pay-inp{display:inline-flex;align-items:center;gap:6px;font-size:15px;color:var(--muted)}
+.pay-inp input{font:inherit;font-size:17px;font-weight:700;width:112px;min-height:44px;padding:6px 10px;border:1.5px solid var(--line2);border-radius:var(--r);background:var(--surface);color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.pay-inp input:focus-visible,.pay-q button:focus-visible{outline:2px solid var(--blue-t);outline-offset:2px}
+.pay-q{display:inline-flex;gap:6px}
+.pay-q button{font:inherit;font-size:13.5px;font-weight:700;color:var(--blue-t);background:var(--tint);border:0;border-radius:999px;padding:6px 12px;cursor:pointer}
+.pay-msg{flex-basis:100%;font-size:13.5px;font-weight:600;color:var(--err)}
+.pay-msg:empty{display:none}
+.pay h4{margin:6px 0 0;font-size:16px;font-weight:800;color:var(--ink)}
+.pay dl{margin:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r)}
+.pay dl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:11px 14px;border-bottom:1px solid var(--line);font-size:14px}
+.pay dl div:last-child{border-bottom:0}
+.pay dt{font-weight:700;color:var(--ink)}
+.pay dd{margin:0;color:var(--muted)}
+.pay-ex{font-size:14px;color:var(--body);background:var(--tint);border-radius:var(--r);padding:10px 14px}
+.pay-fine{font-size:13.5px;color:var(--muted)}
+.home-foot{display:flex;flex-direction:column;gap:24px;min-width:0}
+.upkeep{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px 40px;align-items:center;background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:28px 30px}
+.upkeep-l{display:flex;flex-direction:column;gap:6px;min-width:0}
+.common{align-self:flex-start;font-size:12.5px;font-weight:700;color:var(--blue-t);background:var(--surface);border:1px solid var(--blue);border-radius:999px;padding:2px 10px;margin-bottom:4px}
+.upkeep h3{font-size:18px;font-weight:800}
+.upkeep .won{font-size:28px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.3}
+.upkeep .won small{font-size:15px;font-weight:500;color:var(--muted);margin-left:4px}
+.upkeep-l p{font-size:14.5px;color:var(--body)}
+.upkeep .ticks{grid-template-columns:1fr;gap:8px}
+.upkeep .ticks li::before{background:var(--surface)}
+.cost-r{font-size:15px;color:var(--muted);min-width:0}
+.tag{font-size:12px;font-weight:700;color:var(--on-blue);background:var(--fill);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.lab{font-size:13.5px;font-weight:700;color:var(--muted)}
+
+/* 요금 */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.plan{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.plan.pick{border:2px solid var(--blue);padding:25px}
+.plan .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.plan h3{font-size:20px;font-weight:800}
+.price{display:flex;align-items:baseline;gap:4px;font-variant-numeric:tabular-nums}
+.price b{font-size:36px;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.1}
+.price span{font-size:15px;color:var(--muted)}
+.plan .who{font-size:15.5px;font-weight:600;color:var(--ink);min-height:3.2em}
+.lim{display:flex;flex-direction:column;gap:6px;padding-top:14px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.lim b{color:var(--ink);font-weight:600}
+.plans-foot{display:flex;flex-direction:column;align-items:center;gap:18px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.chips li{font-size:14px;font-weight:600;color:var(--blue-t);background:var(--tint);border-radius:999px;padding:5px 12px}
+.pnote{font-size:14.5px;color:var(--muted);text-align:center;max-width:72ch}
+.stick{display:none}
+
+/* 시작 */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps li{counter-increment:s;display:flex;flex-direction:column;gap:10px;padding:26px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);min-width:0}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--paper);font-weight:800;font-size:15px}
+.steps b{font-size:18px;color:var(--ink);font-weight:800}
+.steps p{font-size:15.5px;color:var(--muted)}
+
+/* 자주 묻는 질문 */
+.faq{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 4px;font-size:16.5px;font-weight:700;color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;font-weight:400;color:var(--faint)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 4px 20px;font-size:15.5px;color:var(--muted);max-width:72ch}
+
+/* 상담 안내 */
+.cta{background:var(--navy);border-radius:12px;padding:52px 44px;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.cta h2{color:var(--on-navy);font-size:28px;font-weight:800}
+.cta p{color:var(--on-navy-m);font-size:16px;margin-top:8px;max-width:50ch}
+.cta .acts{margin-top:0}
+
+footer{border-top:1px solid var(--line);padding-block:32px 48px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;align-items:flex-start}
+footer .logo{margin-right:0}
+.fine{font-size:13.5px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+
+@media (max-width:960px){
+  .hero-in{grid-template-columns:1fr;gap:48px;padding-block:24px 72px}
+  .mock{max-width:540px}
+  .home{grid-template-columns:1fr;gap:28px}
+  .ph-home{aspect-ratio:16/10;min-height:0}
+  .ph-wide{aspect-ratio:16/10}
+  .prods{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tiers{grid-template-columns:1fr;gap:12px}
+  .tier{padding:24px 22px}
+  .tier.pick{padding:23px 21px}
+  .why{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .upkeep{grid-template-columns:1fr;gap:18px;padding:24px 22px}
+}
+@media (max-width:760px){
+  .nav ul{display:none}
+  .ticks{grid-template-columns:1fr}
+  .pain{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .plans,.steps{grid-template-columns:1fr}
+  .plan .who{min-height:0}
+  .vs-head{display:none}
+  .vs-row{grid-template-columns:1fr;gap:8px;padding:18px;border-top:1px solid var(--navy-line)}
+  .vs-row:nth-child(2){border-top:0}
+  .vs-row > *{padding:0;border-top:0}
+  .vs-row .us{padding:12px 14px;border-radius:var(--r)}
+  .vs-row [data-l]::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:700;margin-bottom:2px;color:var(--on-navy-m)}
+  .vs-row .us[data-l]::before{color:var(--on-navy-a)}
+}
+@media (max-width:640px){
+  .hero h1{font-size:33px}
+  .limits{padding:18px}
+  .limits ul{grid-template-columns:1fr}
+  .lede{font-size:16.5px}
+  .sec-head h2{font-size:25px}
+  .blk,.band{padding-block:64px}
+  .pain{grid-template-columns:1fr;gap:20px}
+  .why{grid-template-columns:1fr}
+  .cta{padding:32px 24px}
+  .cta h2{font-size:23px}
+  .pay-in{padding:20px 16px}
+  .pay table{font-size:13px}
+  .pay th,.pay td{padding:9px 5px}
+  .pay th:first-child,.pay td:first-child{white-space:normal;word-break:keep-all}
+  .pay dl div{grid-template-columns:1fr;gap:2px}
+  .pt b{font-size:20px}
+  .part .wrap{padding-block:22px}
+  .acts{width:100%}
+  .acts .btn{flex:1 1 auto}
+  .stick{display:block;position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+  .stick .btn{width:100%}
+  html{scroll-padding-bottom:84px}
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+}
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav" aria-label="주요 메뉴">
+      <a class="logo" href="#top" id="top" aria-label="1stCRM 처음으로">
+        <svg viewBox="0 0 88 20" width="97" height="22" fill="currentColor" aria-hidden="true"><path d="M79.8785 19.018H76.4245L73.4105 11.01V19.018H68.8345V1.308H73.2565L78.1625 14.31L83.0685 1.308H87.4685V19.018H82.8925V11.01L79.8785 19.018Z"/><path d="M62.5853 17.368L62.4533 15.168C62.3653 13.584 61.8373 13.078 60.5393 13.078H58.6913V19.018H53.9173V1.308H61.5953C65.4453 1.308 67.4473 3.464 67.4473 6.72C67.4473 9.118 66.2593 10.636 64.4333 11.164C66.2593 11.494 66.9853 12.616 67.1393 14.948L67.2933 17.346C67.3373 18.072 67.4693 18.6 67.6673 19.018H62.9153C62.7173 18.644 62.6293 17.962 62.5853 17.368ZM58.6913 9.294H60.6273C61.9693 9.294 62.6733 8.678 62.6733 7.204C62.6733 5.686 61.9693 5.092 60.6273 5.092H58.6913V9.294Z"/><path d="M38.0691 10.152C38.0691 7.16 38.5531 4.784 40.0051 3.134C41.2591 1.704 43.1071 1 45.4831 1C50.0151 1 52.6111 3.486 52.7431 7.578H48.0131C47.9471 5.84 47.1551 4.806 45.4831 4.806C44.6251 4.806 44.0311 5.092 43.5691 5.752C43.0191 6.544 42.8431 7.754 42.8431 10.152C42.8431 12.594 43.0191 13.782 43.5691 14.596C44.0311 15.256 44.6251 15.542 45.4831 15.542C47.1551 15.542 47.9691 14.486 48.0131 12.77H52.7431C52.6111 16.862 50.0151 19.326 45.4831 19.326C43.1071 19.326 41.2591 18.622 40.0051 17.192C38.5531 15.542 38.0691 13.188 38.0691 10.152Z"/><path d="M28.1605 9.602V14.222C28.1605 15.652 28.6005 15.982 30.1625 15.982H31.4385V19.128C30.8225 19.172 29.5245 19.194 28.7765 19.194C25.0145 19.194 23.7165 17.94 23.7165 14.728V9.602H21.8245V6.368H23.7165V2.782H28.1605V6.368H31.4385V9.602H28.1605Z"/><path d="M10.7346 15.19H15.1346V15.454C15.1346 16.048 15.4866 16.488 16.2346 16.488C17.0046 16.488 17.3346 16.048 17.3346 15.454C17.3346 14.772 16.9166 14.376 16.1026 14.222C12.4946 13.562 10.6686 12.638 10.6686 10.064C10.6686 7.776 12.4946 6.06 15.9266 6.06C19.4246 6.06 21.1626 7.798 21.1626 9.844V9.998H16.8506V9.822C16.8506 9.294 16.5426 8.92 15.9046 8.92C15.2666 8.92 14.9806 9.294 14.9806 9.822C14.9806 10.394 15.4426 10.746 16.3226 10.922C19.8646 11.604 21.7346 12.396 21.7346 15.146C21.7346 17.654 19.7326 19.326 16.2346 19.326C12.5386 19.326 10.7346 17.544 10.7346 15.19Z"/><path d="M9.074 19.018H4.454V5.334L1 6.874V3.2L5.114 1.308H9.074V19.018Z"/></svg>
+      </a>
+      <ul>
+        <li><a href="#part-home">홈페이지 제작</a></li>
+        <li><a href="#homepage">제작비</a></li>
+        <li><a href="#part-ai">AI 서비스</a></li>
+        <li><a href="#plans">요금제</a></li>
+        <li><a href="#faq">자주 묻는 질문</a></li>
+      </ul>
+      <a class="btn primary sm" href="#start">상담 신청</a>
+    </nav>
+
+    <div class="hero-in">
+      <div class="hero-txt">
+        <span class="eyebrow">1stCRM 차트와 이어지는 병원 홈페이지·AI</span>
+        <h1>홈페이지 문의가<br><em>차트까지</em> 이어집니다</h1>
+        <p class="lede">1stCRM 차트(EMR)와 이어지는 홈페이지를 만들고, AI가 상담·문자·블로그·인스타그램 업무를 덜어 드립니다. 밤에 들어온 문의도, 재방문할 때가 된 환자도 놓치지 않도록 돕습니다.</p>
+        <div class="acts">
+          <a class="btn primary" href="#start">상담 신청하기</a>
+        </div>
+      </div>
+
+      <figure class="mock" role="img" aria-label="예시 화면. 밤 11시 42분에 홈페이지 상담봇으로 들어온 보톡스 문의가 상담 신청으로 접수되고, 1stCRM 차트에 신규 문의로 자동 등록되는 모습" style="margin:0">
+        <span class="mock-lab">예시 화면 · 연동 홈페이지 기준</span>
+        <div class="card chat">
+          <div class="card-h"><i class="live"></i><b>AI 상담봇</b><span class="t">밤 11:42</span></div>
+          <div class="msgs">
+            <p class="m pt">보톡스 토요일에도 받을 수 있나요?</p>
+            <p class="m bot">네, 토요일은 오후 2시까지 진료합니다. 상담 신청을 남겨 주시면 상담 실장이 연락드리겠습니다.</p>
+            <p class="m pt">네, 김○○ 이름으로 신청할게요.</p>
+            <span class="got">개인정보 동의 후 상담 신청 접수</span>
+          </div>
+        </div>
+        <div class="pipe">차트에 자동 등록</div>
+        <div class="card chart">
+          <div class="card-h"><b>1stCRM 차트</b><span class="new">신규 문의</span></div>
+          <dl>
+            <div><dt>이름</dt><dd>김○○</dd></div>
+            <div><dt>관심 시술</dt><dd>보톡스</dd></div>
+            <div><dt>들어온 곳</dt><dd>홈페이지 상담봇</dd></div>
+            <div><dt>접수 시간</dt><dd>23:42</dd></div>
+          </dl>
+          <p class="next"><b>실장님 알림</b>전송 완료</p>
+        </div>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="blk" aria-labelledby="pain-h">
+  <div class="wrap">
+    <div class="sec-head"><span class="k">원장님·실장님의 고민</span><h2 id="pain-h">이런 일을 매일 겪고 계시지 않습니까?</h2></div>
+    <ul class="pain">
+      <li><b>홈페이지를 고칠 때마다 업체에 연락해야 합니다</b><span>문구나 가격 하나를 바꾸는 데도 요청하고 기다려야 합니다.</span></li>
+      <li><b>밤·주말 문의에 답할 사람이 없습니다</b><span>진료가 끝난 뒤 들어온 홈페이지 문의는 다음 날에야 답이 나갑니다.</span></li>
+      <li><b>문의를 차트에 다시 옮겨 적습니다</b><span>홈페이지로 들어온 상담 신청을 실장님이 하나씩 차트에 입력합니다.</span></li>
+      <li><b>취소·노쇼로 빈 시간이 그대로 남습니다</b><span>오지 않은 환자에게 다시 연락하고, 빈 시간에 새 예약을 받기가 어렵습니다.</span></li>
+      <li><b>재방문할 때가 된 환자를 챙기기 어렵습니다</b><span>시술 주기가 돌아와도 먼저 연락할 여유가 없습니다.</span></li>
+      <li><b>블로그·인스타그램은 늘 뒤로 밀립니다</b><span>올려야 한다는 것은 알지만 글을 쓸 시간이 없습니다.</span></li>
+    </ul>
+  </div>
+</section>
+
+<div class="part" id="part-home">
+  <div class="wrap"><span class="pn">1</span><div class="pt"><b>홈페이지 제작</b><span>왜 1stCRM에서 만드는지, 무엇이 들어 있는지, 제작비는 얼마인지</span></div></div>
+</div>
+
+<section class="band" id="emr" aria-labelledby="emr-h">
+  <div class="wrap">
+    <div class="sec-head"><span class="k">왜 1stCRM인가</span><h2 id="emr-h">홈페이지를 1stCRM에서 만들어야 하는 이유</h2><p>홈페이지는 어디서나 만들 수 있습니다. 하지만 병원 차트와 이으려면 보통 따로 개발을 맡겨야 합니다. 저희는 1stCRM 차트와 홈페이지·상담봇을 함께 만들기 때문에 별도 개발 없이 바로 연결합니다.</p></div>
+    <div class="ph ph-wide" aria-hidden="true"><b>IMG</b><span>예시 화면: 홈페이지 문의가 1stCRM 차트에 등록되는 모습</span></div>
+    <ul class="why">
+      <li><b>차트와 바로 이어집니다</b><span>지금 쓰시는 1stCRM 차트에 홈페이지와 상담봇을 그대로 잇습니다. 다른 업체에 연동 개발을 따로 맡기지 않아도 됩니다.</span></li>
+      <li><b>홈페이지에서 끝나지 않습니다</b><span>문의를 받는 상담봇, 차트 등록, 재방문 안내 문자까지 한곳에서 이어서 씁니다. 업체를 여러 곳 두지 않아도 됩니다.</span></li>
+      <li><b>만든 뒤에도 직접 고칩니다</b><span>문구·사진·가격은 병원에서 AI 편집기로 바로 고칩니다. 월 유지보수 안에서 횟수 제한도, 추가 비용도 없습니다.</span></li>
+      <li><b>결과를 숫자로 봅니다</b><span>전화·카카오톡·신청 폼·상담봇으로 들어온 접수를 리포트로 봅니다. 연동 홈페이지에서는 문의가 예약으로 이어졌는지까지 봅니다.</span></li>
+    </ul>
+    <div class="vs-wrap"><h3 class="vs-t">차트와 이어지지 않은 홈페이지와 비교하면</h3>
+    <div class="vs" role="table" aria-label="차트와 이어지지 않은 홈페이지와 1stCRM 연동 홈페이지 비교">
+      <div class="vs-row vs-head" role="row"><span role="columnheader">구분</span><span role="columnheader">차트와 이어지지 않은 홈페이지</span><span class="us" role="columnheader">1stCRM 연동 홈페이지</span></div>
+      <div class="vs-row" role="row"><b role="rowheader">차트와의 관계</b><span class="them" role="cell" data-l="차트와 이어지지 않은 홈페이지">차트와 따로 움직입니다. 연결하려면 별도 개발을 맡겨야 합니다.</span><span class="us" role="cell" data-l="1stCRM 연동 홈페이지">병원이 쓰는 1stCRM 차트와 처음부터 이어집니다.</span></div>
+      <div class="vs-row" role="row"><b role="rowheader">홈페이지 문의 자동 연동 저장</b><span class="them" role="cell" data-l="차트와 이어지지 않은 홈페이지">실장님이 차트에 다시 옮겨 적습니다.</span><span class="us" role="cell" data-l="1stCRM 연동 홈페이지">상담 신청이 차트에 자동으로 등록됩니다. 실장님이 옮겨 적지 않아도 됩니다.</span></div>
+      <div class="vs-row" role="row"><b role="rowheader">상담봇</b><span class="them" role="cell" data-l="차트와 이어지지 않은 홈페이지">상담봇이 없거나, 있어도 예약 내역을 확인하지 못합니다.</span><span class="us" role="cell" data-l="1stCRM 연동 홈페이지">본인 인증을 한 환자는 전화하지 않아도 예약 내역을 확인하고, 원하는 예약 시간을 남기면 실장님께 바로 전달됩니다.</span></div>
+      <div class="vs-row" role="row"><b role="rowheader">성과 확인</b><span class="them" role="cell" data-l="차트와 이어지지 않은 홈페이지">방문 수와 문의 수까지만 봅니다.</span><span class="us" role="cell" data-l="1stCRM 연동 홈페이지">문의가 예약으로 이어졌는지 리포트로 봅니다.</span></div>
+    </div></div>
+    <p class="small">차트 연동은 연동 등급 홈페이지(1,000만 원)로 제작하시면 이용하실 수 있습니다.</p>
+  </div>
+</section>
+
+<section class="blk" id="homepage" aria-labelledby="home-h">
+  <div class="wrap">
+    <div class="home">
+      <div class="home-l">
+        <div class="sec-head"><span class="k">제작 내용과 금액</span><h2 id="home-h">만든 뒤에도 병원에서 직접 고치는 홈페이지</h2><p>문구·사진·가격·이벤트·진료 시간은 AI 편집기로 바로 고치시면 됩니다. 월 유지보수 안에서 횟수 제한도, 추가 비용도 없습니다.</p></div>
+        <div class="home-r">
+          <span class="lab">제작비에 들어 있는 것</span>
+          <ul class="ticks">
+            <li>이미지 속 글자를 검색 엔진이 읽을 수 있는 텍스트로</li>
+            <li>시술 페이지와 관리자 화면</li>
+            <li>문의는 웹 문의함에 모이고 알림톡으로 알림</li>
+            <li>상담봇 설치(설치비 없음)</li>
+            <li>홈페이지 진단 100점 기준으로 납품</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ph ph-home" aria-hidden="true"><b>IMG</b><span>완성된 홈페이지 화면(PC·모바일)</span></div>
+    </div>
+    <div class="tiers-wrap">
+      <div class="tiers-h"><h3>등급별 제작비</h3><p>제작비는 한 번 냅니다. 일시불 또는 1·2·3년 분납 · VAT 별도</p></div>
+      <div class="tiers">
+        <article class="tier">
+          <div class="top"><h3>기본</h3></div>
+          <p class="price"><b>500만</b><span>원</span></p>
+          <p class="d">병원 홈페이지를 제작합니다. 저희가 만든 홈페이지에는 상담봇 설치비가 없습니다.</p>
+          <div class="inst">
+            <span class="sub">나눠 내면 예: 선납금&nbsp;250만 원 + 월&nbsp;76,000원(3년)</span>
+            <button type="button" class="pay-btn" data-pay="기본" data-price="500">분납 프로그램 보기</button>
+          </div>
+        </article>
+        <article class="tier pick">
+          <div class="top"><h3>연동</h3><span class="tag">차트 연동</span></div>
+          <p class="price"><b>1,000만</b><span>원</span></p>
+          <p class="d">기본 + 1stCRM 차트와 이어진 상담봇, 실장님 화면의 고객 이력, 문의부터 예약까지 리포트</p>
+          <div class="inst">
+            <span class="sub">나눠 내면 예: 선납금&nbsp;500만 원 + 월&nbsp;153,000원(3년)</span>
+            <button type="button" class="pay-btn" data-pay="연동" data-price="1000">분납 프로그램 보기</button>
+          </div>
+        </article>
+        <article class="tier">
+          <div class="top"><h3>글로벌</h3><span class="tag">차트 연동</span></div>
+          <p class="price"><b>1,500만</b><span>원</span></p>
+          <p class="d">연동 등급의 차트 연동 기능 전부 + 다국어 3개까지(AI 번역 + 원어민 검수), 외국어 문의 접수</p>
+          <div class="inst">
+            <span class="sub">나눠 내면 예: 선납금&nbsp;750만 원 + 월&nbsp;229,000원(3년)</span>
+            <button type="button" class="pay-btn" data-pay="글로벌" data-price="1500">분납 프로그램 보기</button>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="home-foot">
+      <div class="upkeep" role="group" aria-labelledby="upkeep-h">
+        <div class="upkeep-l">
+          <span class="common">모든 등급 공통 · 필수</span>
+          <h3 id="upkeep-h">월 유지보수</h3>
+          <span class="won">19,900원<small>/ 월</small></span>
+          <p>제작비와 별도로 매달 냅니다. 어느 등급이든, 일시불이든 분납이든 금액이 같습니다.</p>
+        </div>
+        <ul class="ticks">
+          <li>호스팅·SSL·백업·보안</li>
+          <li>AI 편집기로 직접 수정, 횟수 제한 없음</li>
+          <li>같은 틀의 새 시술 페이지 직접 추가</li>
+          <li>접수 리포트(전화·카카오톡·신청 폼·상담봇)</li>
+        </ul>
+      </div>
+      <p class="cost-r">분납은 선납금(0원부터)을 먼저 내고, 나머지를 1년·2년·3년 중 고르신 기간 동안 나눠 내는 방식입니다. 각 등급의 "분납 프로그램 보기"에서 선납금을 넣어 매달 금액과 약정 중 해지 조건을 확인하실 수 있습니다.</p>
+    </div>
+  </div>
+</section>
+
+<div class="part" id="part-ai">
+  <div class="wrap"><span class="pn">2</span><div class="pt"><b>AI 서비스 · 월 요금제</b><span>상담봇·문자 자동화·콘텐츠가 무엇을 하는지, 월 요금은 얼마인지</span></div></div>
+</div>
+
+<section class="blk" id="services" aria-labelledby="svc-h">
+  <div class="wrap">
+    <div class="sec-head"><span class="k">AI 서비스 세 가지</span><h2 id="svc-h">문의를 받고, 재방문을 안내하고, 병원을 알립니다</h2><p>상담봇, 문자 자동화, 콘텐츠 자동 생성·SNS 관리. 세 가지가 월 요금제 하나에 들어 있습니다.</p></div>
+    <div class="prods">
+      <article class="prod" data-p="chat" aria-labelledby="prod-chat">
+        <div class="ph" aria-hidden="true"><b>IMG</b><span>상담봇 대화 화면</span></div>
+        <div class="prod-h">
+          <span class="prod-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.7A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12.2 11.5h.01M15.9 11.5h.01"/></svg></span>
+          <div class="prod-n"><h3 id="prod-chat">상담봇</h3><span class="where">홈페이지에서</span></div>
+        </div>
+        <p class="hook">어젯밤 문의, 누가 받았나요?</p>
+        <p class="desc">환자는 앱을 설치하지 않고 홈페이지에서 바로 묻습니다. 진료가 끝난 밤·주말에도 병원이 정해 둔 내용으로 바로 답하고, 동의를 받아 이름·연락처·관심 시술을 상담 신청으로 남깁니다.</p>
+        <ul class="ticks"><li>진료 시간 밖에도 자동 응대</li><li>시술·가격·위치·진료 시간 안내</li><li>실장님 알림과 대화 이어받기</li><li>외국어 질문에 같은 언어로 답변</li></ul>
+        <dl class="spec">
+          <div><dt>요금제별 한도</dt><dd>대화 월 200 · 500 · 1,000건<small>스타트 · 그로스 · 프로</small></dd></div>
+          <div><dt>한도에 닿으면</dt><dd>답변 대신 상담 신청 폼<small>그달에는 연락처만 받습니다 · 추가 요금 없음</small></dd></div>
+          <div><dt>이용</dt><dd>1stCRM 차트를 쓰지 않는 병원도 이용</dd></div>
+        </dl>
+      </article>
+      <article class="prod" data-p="sms" aria-labelledby="prod-sms">
+        <div class="ph" aria-hidden="true"><b>IMG</b><span>문자 제안·승인 화면</span></div>
+        <div class="prod-h">
+          <span class="prod-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect><path d="M9.5 8h5M9.5 11.5h3.5M11 18h2"/></svg></span>
+          <div class="prod-n"><h3 id="prod-sms">문자 자동화</h3><span class="where">1stCRM 차트에서</span></div>
+        </div>
+        <p class="hook">넉 달 전 환자, 기억하시나요?</p>
+        <p class="desc">차트 기록을 보고 이번에 문자를 받을 환자와 문구, 보낼 시점을 AI가 제안합니다. 실장님이 승인하면 그다음부터 조건에 맞고 문자 수신에 동의한 환자에게 자동으로 나갑니다.</p>
+        <ul class="ticks"><li>시술 주기에 맞춘 재방문 안내</li><li>오래 오지 않은 환자 재방문 안내</li><li>운영 안내 문자(예약 확정·리마인드·노쇼 재예약 등)는 개수에 넣지 않고 무료(발송비 별도)</li><li>문자를 보낸 뒤 예약·내원 변화 리포트</li></ul>
+        <dl class="spec">
+          <div><dt>요금제별 한도</dt><dd>매출 시나리오 3 · 10개 · 제한 없음<small>스타트 · 그로스 · 프로</small></dd></div>
+          <div><dt>한도에 닿으면</dt><dd>켜 둔 시나리오는 계속 발송<small>더 켜려면 요금제를 올리시면 됩니다 · 추가 요금 없음</small></dd></div>
+          <div><dt>이용</dt><dd>1stCRM 차트를 쓰는 병원</dd></div>
+          <div><dt>발송비</dt><dd>문자·알림톡 발송 실비 별도</dd></div>
+        </dl>
+      </article>
+      <article class="prod" data-p="content" aria-labelledby="prod-content">
+        <div class="ph" aria-hidden="true"><b>IMG</b><span>글 작성·예약 업로드 화면</span></div>
+        <div class="prod-h">
+          <span class="prod-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+          <div class="prod-n"><h3 id="prod-content">콘텐츠 자동 생성·SNS 관리</h3><span class="where">블로그·인스타그램에서</span></div>
+        </div>
+        <p class="hook">지난주 블로그, 올리셨나요?</p>
+        <p class="desc">병원 분위기와 말투를 한 번 정해 두면, 그 톤으로 블로그·인스타그램 글을 AI가 씁니다. 병원이 확인한 글만, 정해 둔 날짜와 시간에 인스타그램에 올립니다.</p>
+        <ul class="ticks"><li>이번 달 올릴 주제 추천</li><li>"더 짧게"처럼 말로 고치기</li><li>의료광고 주의 표현 표시</li><li>인스타그램 예약 업로드</li></ul>
+        <dl class="spec">
+          <div><dt>요금제별 한도</dt><dd>글 월 10 · 20 · 40건<small>스타트 · 그로스 · 프로</small></dd></div>
+          <div><dt>한도에 닿으면</dt><dd>새 글은 다음 결제일부터<small>그달에는 새 글을 만들지 않습니다 · 추가 요금 없음</small></dd></div>
+          <div><dt>이용</dt><dd>1stCRM 차트를 쓰지 않는 병원도 이용</dd></div>
+        </dl>
+      </article>
+    </div>
+    <div class="limits">
+      <h3>한도 공통 규칙</h3>
+      <ul>
+        <li>한도를 넘어도 추가 요금은 없습니다.</li>
+        <li>한도의 80%를 쓰면 알림톡으로 미리 알려 드립니다.</li>
+        <li>한도는 매달 결제일에 다시 차고, 남은 한도는 다음 달로 넘어가지 않습니다.</li>
+        <li>그달 중에도 요금제를 올리실 수 있습니다. 바로 적용되고, 차액은 남은 날짜만큼만 받습니다.</li>
+        <li>스팸·자동 프로그램 대화, 시스템 오류로 다시 만든 답, 실장님이 직접 답한 대화는 한도에 세지 않습니다.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="blk alt" id="plans" aria-labelledby="plans-h">
+  <div class="wrap">
+    <div class="sec-head c"><span class="k">월 요금제</span><h2 id="plans-h">세 가지 서비스가 모든 요금제에 들어 있습니다</h2><p>상담봇, 문자 자동화, 콘텐츠 자동 생성·SNS 관리. 요금제마다 다른 것은 한 달에 쓸 수 있는 양뿐입니다.</p></div>
+    <div class="plans">
+      <article class="plan">
+        <div class="top"><h3>스타트</h3></div>
+        <p class="price"><b>10만</b><span>원 / 월</span></p>
+        <p class="who">밤·주말 문의를 놓치고 있는 병원</p>
+        <ul class="lim"><li>상담봇 대화 <b>월 200건</b></li><li>문자 매출 시나리오 <b>3개</b></li><li>블로그·인스타그램 글 <b>월 10건</b></li></ul>
+      </article>
+      <article class="plan pick">
+        <div class="top"><h3>그로스</h3><span class="tag">추천</span></div>
+        <p class="price"><b>20만</b><span>원 / 월</span></p>
+        <p class="who">광고를 하면서 재방문까지 챙기고 싶은 병원</p>
+        <ul class="lim"><li>상담봇 대화 <b>월 500건</b></li><li>문자 매출 시나리오 <b>10개</b></li><li>블로그·인스타그램 글 <b>월 20건</b></li></ul>
+      </article>
+      <article class="plan">
+        <div class="top"><h3>프로</h3></div>
+        <p class="price"><b>30만</b><span>원 / 월</span></p>
+        <p class="who">광고 문의가 몰리거나 시술이 많은 병원</p>
+        <ul class="lim"><li>상담봇 대화 <b>월 1,000건</b></li><li>문자 매출 시나리오 <b>제한 없음</b></li><li>블로그·인스타그램 글 <b>월 40건</b></li></ul>
+      </article>
+    </div>
+    <div class="plans-foot">
+      <p class="pnote">문자 매출 시나리오는 시술 주기에 맞춘 재방문 안내, 오래 오지 않은 환자 안내, 이벤트 안내처럼 재방문을 권하는 문자입니다. 문자 자동화는 1stCRM 차트를 쓰는 병원에서 이용하며, 쓰지 않는 병원은 문자 자동화를 뺀 요금으로 안내해 드립니다. 홈페이지 제작과 차트 연동은 요금제와 별도이며, 연동 홈페이지에서도 상담봇은 요금제에 가입하셔야 작동합니다.</p>
+      <ul class="chips"><li>한도에 닿아도 추가 요금 없음</li><li>첫 달은 스타트 요금으로 사용량 제한 없이</li><li>약정 없음</li><li>VAT 별도</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="blk" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="sec-head"><span class="k">시작하기</span><h2 id="how-h">상담부터 시작까지 이렇게 진행합니다</h2><p>홈페이지 제작도, AI 서비스도 같은 순서로 진행합니다.</p></div>
+    <ol class="steps">
+      <li><b>병원 진단 신청</b><p>진료 과목, 지금 쓰는 홈페이지, 1stCRM 사용 여부를 남겨 주시면 병원의 최근 데이터를 분석해 병원에 맞는 홈페이지 등급과 AI 서비스를 제안해 드립니다. 1stCRM 차트 기록은 병원의 동의를 받은 뒤에만 봅니다. 원하시면 병원 글 한 건을 먼저 무료로 받아 보실 수 있습니다.</p></li>
+      <li><b>금액 확인과 계약</b><p>제안받으신 등급과 요금제의 금액을 확인하신 뒤 계약합니다. 홈페이지 제작비는 일시불이나 분납 중에 고르시고, 월 요금제는 약정이 없습니다.</p></li>
+      <li><b>제작·설정 후 확인</b><p>시술·가격·진료 시간·자주 받는 질문 같은 병원 자료를 보내 주시면, 그 내용으로 홈페이지를 만들고 상담봇·콘텐츠·문자 시나리오를 설정합니다. 원장님·실장님이 확인하신 뒤에 홈페이지를 열고 서비스를 시작합니다.</p></li>
+      <li><b>AI 서비스 첫 달 써 보고 결정</b><p>상담봇·문자 자동화·콘텐츠 같은 AI 서비스는 첫 달 스타트 요금(월 10만 원)으로 사용량 제한 없이 써 보실 수 있습니다. 한 달 사용량을 보고 맞는 요금제를 추천해 드립니다.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="blk alt" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="sec-head c"><span class="k">자주 묻는 질문</span><h2 id="faq-h">궁금한 점을 모았습니다</h2></div>
+    <div class="faq">
+      <details><summary>1stCRM 차트를 쓰지 않아도 이용할 수 있나요?</summary><p><span class="tbd">정책 수립 필요</span></p></details>
+      <details><summary>지금 쓰는 홈페이지에 상담봇만 붙일 수 있나요?</summary><p>붙일 수 있습니다. 설치비 50만 원(1회)이 들고, 12개월 안에 홈페이지 제작을 맡기시면 설치비는 제작비에서 빼 드립니다.</p></details>
+      <details><summary>차트 연동은 어떻게 이용하나요?</summary><p>차트 연동은 1stCRM 차트를 함께 쓰시는 병원에서 이용하실 수 있습니다. 연동 등급(1,000만 원)으로 홈페이지를 만들면 처음부터 1stCRM 차트와 이어집니다. 지금 신청하실 수 있습니다.</p></details>
+      <details><summary>한도를 다 쓰면 추가 요금이 나오나요?</summary><p>나오지 않습니다. 한도에 닿으면 그달에는 상담봇이 답변 대신 상담 신청 폼을 보여 주고, 콘텐츠는 다음 결제일부터 다시 만듭니다. 문자는 시나리오 개수만 정해져 있어, 켜 둔 시나리오는 그대로 나갑니다. 한도의 80%를 쓰면 알림톡으로 미리 알려 드리고, 그달 중에도 요금제를 올리실 수 있습니다(차액은 남은 날짜만큼).</p></details>
+      <details><summary>약정이 있나요?</summary><p>월 요금제는 약정이 없습니다. 홈페이지를 분납으로 제작하신 경우에만 고르신 분납 기간(1·2·3년)이 약정 기간이 됩니다.</p></details>
+      <details><summary>홈페이지를 고칠 때마다 비용이 드나요?</summary><p>병원에서 AI 편집기로 직접 고치시면 월 유지보수 안에서 횟수 제한도, 추가 비용도 없습니다. 저희에게 맡기시는 수정은 종류에 따라 비용을 받습니다. 레이아웃·디자인 변경이나 새 기능처럼 큰 변경이 필요한 유지보수는 협의를 거쳐 진행합니다.</p></details>
+      <details><summary>상담봇이 엉뚱한 답을 하지 않을까요?</summary><p>시술, 가격, 위치, 진료 시간처럼 병원이 정해 둔 내용을 바탕으로 답합니다. 상담 신청이 들어오면 실장님께 알림이 가고, 필요하면 실장님이 대화를 바로 이어받습니다.</p></details>
+      <details><summary>문자는 AI가 알아서 보내나요?</summary><p>문자를 받을 환자, 문구, 시점은 AI가 제안합니다. 실장님이 확인하고 승인한 시나리오의 문자만, 수신에 동의한 환자에게 자동으로 나갑니다.</p></details>
+      <details><summary>블로그 글에 의료광고 문제는 없을까요?</summary><p>시술·가격·이벤트를 알리는 글은 의료광고 심의 대상이 될 수 있습니다. 올리기 전에 주의 표현을 표시해 드리고, 심의가 필요한 글은 콘텐츠 케어(월 25만 원 추가)로 사람 검수와 심의 접수를 도와 드립니다. 글은 병원이 확인한 뒤에만 올라갑니다.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="start" aria-labelledby="cta-h">
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <h2 id="cta-h">병원에 맞는 구성을 안내해 드립니다</h2>
+        <p>상담 신청을 남겨 주시면 병원 상황을 듣고 홈페이지와 요금제를 함께 안내해 드립니다.</p>
+      </div>
+      <div class="acts">
+        <a class="btn primary" href="#start">상담 신청하기</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="logo" role="img" aria-label="1stCRM"><svg viewBox="0 0 88 20" width="80" height="18" fill="currentColor" aria-hidden="true"><path d="M79.8785 19.018H76.4245L73.4105 11.01V19.018H68.8345V1.308H73.2565L78.1625 14.31L83.0685 1.308H87.4685V19.018H82.8925V11.01L79.8785 19.018Z"/><path d="M62.5853 17.368L62.4533 15.168C62.3653 13.584 61.8373 13.078 60.5393 13.078H58.6913V19.018H53.9173V1.308H61.5953C65.4453 1.308 67.4473 3.464 67.4473 6.72C67.4473 9.118 66.2593 10.636 64.4333 11.164C66.2593 11.494 66.9853 12.616 67.1393 14.948L67.2933 17.346C67.3373 18.072 67.4693 18.6 67.6673 19.018H62.9153C62.7173 18.644 62.6293 17.962 62.5853 17.368ZM58.6913 9.294H60.6273C61.9693 9.294 62.6733 8.678 62.6733 7.204C62.6733 5.686 61.9693 5.092 60.6273 5.092H58.6913V9.294Z"/><path d="M38.0691 10.152C38.0691 7.16 38.5531 4.784 40.0051 3.134C41.2591 1.704 43.1071 1 45.4831 1C50.0151 1 52.6111 3.486 52.7431 7.578H48.0131C47.9471 5.84 47.1551 4.806 45.4831 4.806C44.6251 4.806 44.0311 5.092 43.5691 5.752C43.0191 6.544 42.8431 7.754 42.8431 10.152C42.8431 12.594 43.0191 13.782 43.5691 14.596C44.0311 15.256 44.6251 15.542 45.4831 15.542C47.1551 15.542 47.9691 14.486 48.0131 12.77H52.7431C52.6111 16.862 50.0151 19.326 45.4831 19.326C43.1071 19.326 41.2591 18.622 40.0051 17.192C38.5531 15.542 38.0691 13.188 38.0691 10.152Z"/><path d="M28.1605 9.602V14.222C28.1605 15.652 28.6005 15.982 30.1625 15.982H31.4385V19.128C30.8225 19.172 29.5245 19.194 28.7765 19.194C25.0145 19.194 23.7165 17.94 23.7165 14.728V9.602H21.8245V6.368H23.7165V2.782H28.1605V6.368H31.4385V9.602H28.1605Z"/><path d="M10.7346 15.19H15.1346V15.454C15.1346 16.048 15.4866 16.488 16.2346 16.488C17.0046 16.488 17.3346 16.048 17.3346 15.454C17.3346 14.772 16.9166 14.376 16.1026 14.222C12.4946 13.562 10.6686 12.638 10.6686 10.064C10.6686 7.776 12.4946 6.06 15.9266 6.06C19.4246 6.06 21.1626 7.798 21.1626 9.844V9.998H16.8506V9.822C16.8506 9.294 16.5426 8.92 15.9046 8.92C15.2666 8.92 14.9806 9.294 14.9806 9.822C14.9806 10.394 15.4426 10.746 16.3226 10.922C19.8646 11.604 21.7346 12.396 21.7346 15.146C21.7346 17.654 19.7326 19.326 16.2346 19.326C12.5386 19.326 10.7346 17.544 10.7346 15.19Z"/><path d="M9.074 19.018H4.454V5.334L1 6.874V3.2L5.114 1.308H9.074V19.018Z"/></svg></span>
+    <div class="fine">
+      <p>모든 금액은 VAT 별도입니다. 문자·알림톡 발송비, 의료광고 심의 수수료, 도메인은 실비로 따로 들고, 1stCRM 차트 이용료도 별도입니다.</p>
+    </div>
+  </div>
+</footer>
+
+
+<dialog class="pay" id="pay" aria-labelledby="pay-h">
+  <div class="pay-in">
+    <div class="pay-h">
+      <div><h3 id="pay-h">기본 등급 분납 프로그램</h3><p id="pay-sub">제작비 500만 원 · 금액은 VAT 별도</p></div>
+      <button type="button" class="pay-x" data-close>닫기</button>
+    </div>
+    <div class="pay-form">
+      <label for="pay-amt">선납금(먼저 내는 돈)</label>
+      <span class="pay-inp"><input type="number" id="pay-amt" inputmode="numeric" min="0" max="499" step="10" value="250"><span>만 원</span></span>
+      <span class="pay-q"><button type="button" data-pct="0">0원</button><button type="button" data-pct="30">30%</button><button type="button" data-pct="50">50%</button><button type="button" data-pct="70">70%</button></span>
+      <p class="pay-msg" id="pay-msg" role="status" aria-live="polite"></p>
+    </div>
+    <div class="pay-tw"><table>
+      <thead><tr><th>분납 기간</th><th>1년</th><th>2년</th><th>3년</th></tr></thead>
+      <tbody>
+        <tr><td>제작비 총액 (만&nbsp;원)</td><td data-r="total" data-n="12">약 500</td><td data-r="total" data-n="24">약 515</td><td data-r="total" data-n="36">약 525</td></tr>
+        <tr><td>매달 분납금</td><td data-r="monthly" data-n="12">208,000원</td><td data-r="monthly" data-n="24">110,000원</td><td data-r="monthly" data-n="36">76,000원</td></tr>
+      </tbody>
+      <tfoot>
+        <tr class="up"><td>월&nbsp;유지보수</td><td colspan="3">+ 19,900원<span>모든 기간 공통</span></td></tr>
+        <tr class="sum"><td>매달 합계</td><td data-r="sum" data-n="12">227,900원</td><td data-r="sum" data-n="24">129,900원</td><td data-r="sum" data-n="36">95,900원</td></tr>
+      </tfoot>
+    </table></div>
+    <ul>
+      <li>선납금은 0원부터 제작비 미만까지 정하실 수 있습니다. 선납금 없이 제작비 전액을 나눠 내셔도 됩니다.</li>
+      <li>먼저 많이 내실수록, 기간이 짧을수록 덧붙는 금액이 줄어듭니다. 1년 분납이거나 제작비의 70% 이상을 먼저 내시면 내는 총액이 일시불과 같습니다.</li>
+      <li>분납 기간이 약정 기간입니다. 분납이 끝나면 월 유지보수 19,900원만 남습니다.</li>
+    </ul>
+    <h4>약정 중 해지와 위약벌</h4>
+    <dl>
+      <div><dt>병원 사정으로 해지</dt><dd>남은 분납 전액과 위약벌(남은 개월 × 19,900원 × 30%)을 내시면 소스와 도메인을 넘겨 드립니다. 사이트를 내리지 않습니다.</dd></div>
+      <div><dt>남은 분납을 앞당겨 완납</dt><dd>남은 분납 전액만 내시면 됩니다. 해지가 아니므로 위약벌이 없고, 약정 기간 동안 월 유지보수만 냅니다.</dd></div>
+      <div><dt>요금 2개월 연체</dt><dd>알려 드린 뒤 30일 안에 내지 않으시면 해지하고 위와 같이 정산합니다. 정산 전에는 소유권을 넘겨 드리지 않으며, 호스팅은 해지 뒤 30일 동안 유지합니다.</dd></div>
+      <div><dt>회사 책임 · 병원 폐업</dt><dd>남은 분납만 내시면 됩니다. 위약벌이 없습니다(폐업은 증빙 필요).</dd></div>
+      <div><dt>병원 양도</dt><dd>양수인이 계약을 이어받으면 정산할 것이 없습니다.</dd></div>
+    </dl>
+    <p class="pay-ex" id="pay-ex">예: 3년 분납을 12개월째에 해지하시면 남은 분납 1,824,000원 + 위약벌 143,280원 = 약 197만 원입니다.</p>
+    <p class="pay-fine">자세한 조건은 계약서를 따릅니다.</p>
+  </div>
+</dialog>
+
+<div class="stick"><a class="btn primary" href="#start">상담 신청하기</a></div>
+
+<script>
+/* 분납 계산: 가격·선납금은 만 원 단위, 선납금 0원부터. 덧붙는 금액 = (분납 원금 − 제작비의 30%) × 기간별 요율(1년 0%, 2년 15%, 3년 25%). */
+var PAY = {
+  upkeep: 19900, freeRate: 0.3, rate: {12: 0, 24: 0.15, 36: 0.25},
+  calc: function (price, first, n) {
+    var extra = Math.max(0, (price - first) - price * PAY.freeRate) * PAY.rate[n];
+    var total = price + extra;
+    var monthly = Math.round((total - first) * 10000 / n / 1000) * 1000;
+    return {total: total, monthly: monthly, sum: monthly + PAY.upkeep};
+  },
+  valid: function (price, first) { return !isNaN(first) && first >= 0 && first < price; },
+  quit: function (price, first, n, at) {
+    var left = n - at, m = PAY.calc(price, first, n).monthly;
+    var remain = m * left, fee = Math.round(left * PAY.upkeep * 0.3);
+    return {left: left, remain: remain, fee: fee, sum: remain + fee};
+  }
+};
+(function(){
+  var d=document.getElementById('pay'); if(!d) return;
+  var inp=d.querySelector('#pay-amt'), msg=d.querySelector('#pay-msg'), ex=d.querySelector('#pay-ex'), cur={name:'기본',price:500};
+  function won(v){return Math.round(v).toLocaleString('ko-KR')+'원'}
+  function num(v){return (Math.round(v*10)/10).toLocaleString('ko-KR')}
+  function man(v){return num(v)+'만 원'}
+  function draw(){
+    var first=parseFloat(inp.value), ok=PAY.valid(cur.price, first);
+    msg.textContent = ok ? '' : '선납금은 0원부터 '+man(cur.price)+' 미만으로 넣어 주세요.';
+    [12,24,36].forEach(function(n){
+      var r = ok ? PAY.calc(cur.price, first, n) : null;
+      d.querySelector('[data-r="monthly"][data-n="'+n+'"]').textContent = r ? won(r.monthly) : '—';
+      d.querySelector('[data-r="sum"][data-n="'+n+'"]').textContent = r ? won(r.sum) : '—';
+      d.querySelector('[data-r="total"][data-n="'+n+'"]').textContent = r ? '약 '+num(r.total) : '—';
+    });
+    if(ok){var q=PAY.quit(cur.price, first, 36, 12);
+      ex.textContent='예: 3년 분납을 12개월째에 해지하시면 남은 분납 '+won(q.remain)+' + 위약벌 '+won(q.fee)+' = 약 '+man(Math.round(q.sum/10000))+'입니다.'; ex.hidden=false;
+    } else { ex.hidden=true; }
+  }
+  function open(name, price){
+    cur={name:name, price:price};
+    d.querySelector('#pay-h').textContent = name+' 등급 분납 프로그램';
+    d.querySelector('#pay-sub').textContent = '제작비 '+man(price)+' · 금액은 VAT 별도';
+    inp.min = 0; inp.max = price-1; inp.value = price/2; draw();
+    if(d.showModal){d.showModal()}else{d.setAttribute('open','')}
+  }
+  function shut(){if(d.close){d.close()}else{d.removeAttribute('open')}}
+  document.querySelectorAll('[data-pay]').forEach(function(b){
+    b.addEventListener('click',function(){open(b.getAttribute('data-pay'), parseFloat(b.getAttribute('data-price')))});
+  });
+  inp.addEventListener('input', draw);
+  d.querySelectorAll('[data-pct]').forEach(function(b){
+    b.addEventListener('click',function(){inp.value = cur.price*parseFloat(b.getAttribute('data-pct'))/100; draw()});
+  });
+  d.addEventListener('click',function(e){if(e.target===d||e.target.hasAttribute('data-close'))shut()});
+})();
+</script>
+
+</html>
