@@ -220,7 +220,6 @@ dialog.pay::backdrop{background:rgba(14,17,22,.55)}
 .pay tr.up td:first-child{color:var(--ink);font-weight:700}
 .pay tr.up td[colspan] span{display:block;font-size:12.5px;font-weight:500;color:var(--muted)}
 .pay tr.up td[colspan]{text-align:center}
-.pay tr.sum td,.pay tr.sum td:first-child{font-weight:800;color:var(--ink);background:var(--tint)}
 .pay ul{list-style:disc;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
 .pay-form{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 16px;background:var(--paper);border-radius:var(--r)}
 .pay-form label{font-size:15px;font-weight:700;color:var(--ink)}
@@ -503,7 +502,7 @@ footer .logo{margin-right:0}
         <div class="upkeep-l">
           <span class="common">모든 등급 공통 · 필수</span>
           <h3 id="upkeep-h">월 유지보수</h3>
-          <span class="won">19,900원<small>/ 월</small></span>
+          <span class="won">미정</span>
           <p>제작비와 별도로 매달 냅니다. 어느 등급이든, 일시불이든 분납이든 금액이 같습니다.</p>
         </div>
         <ul class="ticks">
@@ -536,7 +535,7 @@ footer .logo{margin-right:0}
         <p class="desc">환자는 앱을 설치하지 않고 홈페이지에서 바로 묻습니다. 진료가 끝난 밤·주말에도 병원이 정해 둔 내용으로 바로 답하고, 동의를 받아 이름·연락처·관심 시술을 상담 신청으로 남깁니다.</p>
         <ul class="ticks"><li>진료 시간 밖에도 자동 응대</li><li>시술·가격·위치·진료 시간 안내</li><li>실장님 알림과 대화 이어받기</li><li>외국어 질문에 같은 언어로 답변</li></ul>
         <dl class="spec">
-          <div><dt>요금제별 한도</dt><dd>대화 월 200 · 500 · 1,000건<small>스타트 · 그로스 · 프로</small></dd></div>
+          <div><dt>요금제별 한도</dt><dd>미정<small>스타트 · 그로스 · 프로</small></dd></div>
           <div><dt>한도에 닿으면</dt><dd>답변 대신 상담 신청 폼<small>그달에는 연락처만 받습니다 · 추가 요금 없음</small></dd></div>
           <div><dt>이용</dt><dd>1stCRM 차트를 쓰지 않는 병원도 이용</dd></div>
         </dl>
@@ -594,19 +593,19 @@ footer .logo{margin-right:0}
         <div class="top"><h3>스타트</h3></div>
         <p class="price"><b>10만</b><span>원 / 월</span></p>
         <p class="who">밤·주말 문의를 놓치고 있는 병원</p>
-        <ul class="lim"><li>상담봇 대화 <b>월 200건</b></li><li>문자 매출 시나리오 <b>3개</b></li><li>블로그·인스타그램 글 <b>월 10건</b></li></ul>
+        <ul class="lim"><li>상담봇 대화 <b>미정</b></li><li>문자 매출 시나리오 <b>3개</b></li><li>블로그·인스타그램 글 <b>월 10건</b></li></ul>
       </article>
       <article class="plan pick">
         <div class="top"><h3>그로스</h3><span class="tag">추천</span></div>
         <p class="price"><b>20만</b><span>원 / 월</span></p>
         <p class="who">광고를 하면서 재방문까지 챙기고 싶은 병원</p>
-        <ul class="lim"><li>상담봇 대화 <b>월 500건</b></li><li>문자 매출 시나리오 <b>10개</b></li><li>블로그·인스타그램 글 <b>월 20건</b></li></ul>
+        <ul class="lim"><li>상담봇 대화 <b>미정</b></li><li>문자 매출 시나리오 <b>10개</b></li><li>블로그·인스타그램 글 <b>월 20건</b></li></ul>
       </article>
       <article class="plan">
         <div class="top"><h3>프로</h3></div>
         <p class="price"><b>30만</b><span>원 / 월</span></p>
         <p class="who">광고 문의가 몰리거나 시술이 많은 병원</p>
-        <ul class="lim"><li>상담봇 대화 <b>월 1,000건</b></li><li>문자 매출 시나리오 <b>제한 없음</b></li><li>블로그·인스타그램 글 <b>월 40건</b></li></ul>
+        <ul class="lim"><li>상담봇 대화 <b>미정</b></li><li>문자 매출 시나리오 <b>제한 없음</b></li><li>블로그·인스타그램 글 <b>월 40건</b></li></ul>
       </article>
     </div>
     <div class="plans-foot">
@@ -690,24 +689,23 @@ footer .logo{margin-right:0}
         <tr><td>매달 분납금</td><td data-r="monthly" data-n="12">208,000원</td><td data-r="monthly" data-n="24">110,000원</td><td data-r="monthly" data-n="36">76,000원</td></tr>
       </tbody>
       <tfoot>
-        <tr class="up"><td>월&nbsp;유지보수</td><td colspan="3">+ 19,900원<span>모든 기간 공통</span></td></tr>
-        <tr class="sum"><td>매달 합계</td><td data-r="sum" data-n="12">227,900원</td><td data-r="sum" data-n="24">129,900원</td><td data-r="sum" data-n="36">95,900원</td></tr>
+        <tr class="up"><td>월&nbsp;유지보수</td><td colspan="3">별도 · 금액 미정<span>모든 기간 공통</span></td></tr>
       </tfoot>
     </table></div>
     <ul>
       <li>선납금은 0원부터 제작비 미만까지 정하실 수 있습니다. 선납금 없이 제작비 전액을 나눠 내셔도 됩니다.</li>
       <li>먼저 많이 내실수록, 기간이 짧을수록 덧붙는 금액이 줄어듭니다. 1년 분납이거나 제작비의 70% 이상을 먼저 내시면 내는 총액이 일시불과 같습니다.</li>
-      <li>분납 기간이 약정 기간입니다. 분납이 끝나면 월 유지보수 19,900원만 남습니다.</li>
+      <li>분납 기간이 약정 기간입니다. 분납이 끝나면 월 유지보수만 남습니다.</li>
     </ul>
     <h4>약정 중 해지와 위약벌</h4>
     <dl>
-      <div><dt>병원 사정으로 해지</dt><dd>남은 분납 전액과 위약벌(남은 개월 × 19,900원 × 30%)을 내시면 소스와 도메인을 넘겨 드립니다. 사이트를 내리지 않습니다.</dd></div>
+      <div><dt>병원 사정으로 해지</dt><dd>남은 분납 전액과 위약벌(남은 개월 × 월 유지보수 × 30%)을 내시면 소스와 도메인을 넘겨 드립니다. 사이트를 내리지 않습니다.</dd></div>
       <div><dt>남은 분납을 앞당겨 완납</dt><dd>남은 분납 전액만 내시면 됩니다. 해지가 아니므로 위약벌이 없고, 약정 기간 동안 월 유지보수만 냅니다.</dd></div>
       <div><dt>요금 2개월 연체</dt><dd>알려 드린 뒤 30일 안에 내지 않으시면 해지하고 위와 같이 정산합니다. 정산 전에는 소유권을 넘겨 드리지 않으며, 호스팅은 해지 뒤 30일 동안 유지합니다.</dd></div>
       <div><dt>회사 책임 · 병원 폐업</dt><dd>남은 분납만 내시면 됩니다. 위약벌이 없습니다(폐업은 증빙 필요).</dd></div>
       <div><dt>병원 양도</dt><dd>양수인이 계약을 이어받으면 정산할 것이 없습니다.</dd></div>
     </dl>
-    <p class="pay-ex" id="pay-ex">예: 3년 분납을 12개월째에 해지하시면 남은 분납 1,824,000원 + 위약벌 143,280원 = 약 197만 원입니다.</p>
+    <p class="pay-ex" id="pay-ex">예: 3년 분납을 12개월째에 해지하시면 남은 분납 1,824,000원과 위약벌(남은 24개월 × 월 유지보수 × 30%)을 내십니다.</p>
     <p class="pay-fine">자세한 조건은 계약서를 따릅니다.</p>
   </div>
 </dialog>
@@ -717,18 +715,17 @@ footer .logo{margin-right:0}
 <script>
 /* 분납 계산: 가격·선납금은 만 원 단위, 선납금 0원부터. 덧붙는 금액 = (분납 원금 − 제작비의 30%) × 기간별 요율(1년 0%, 2년 15%, 3년 25%). */
 var PAY = {
-  upkeep: 19900, freeRate: 0.3, rate: {12: 0, 24: 0.15, 36: 0.25},
+  freeRate: 0.3, rate: {12: 0, 24: 0.15, 36: 0.25},
   calc: function (price, first, n) {
     var extra = Math.max(0, (price - first) - price * PAY.freeRate) * PAY.rate[n];
     var total = price + extra;
     var monthly = Math.round((total - first) * 10000 / n / 1000) * 1000;
-    return {total: total, monthly: monthly, sum: monthly + PAY.upkeep};
+    return {total: total, monthly: monthly};
   },
   valid: function (price, first) { return !isNaN(first) && first >= 0 && first < price; },
   quit: function (price, first, n, at) {
     var left = n - at, m = PAY.calc(price, first, n).monthly;
-    var remain = m * left, fee = Math.round(left * PAY.upkeep * 0.3);
-    return {left: left, remain: remain, fee: fee, sum: remain + fee};
+    return {left: left, remain: m * left};
   }
 };
 (function(){
@@ -743,11 +740,10 @@ var PAY = {
     [12,24,36].forEach(function(n){
       var r = ok ? PAY.calc(cur.price, first, n) : null;
       d.querySelector('[data-r="monthly"][data-n="'+n+'"]').textContent = r ? won(r.monthly) : '—';
-      d.querySelector('[data-r="sum"][data-n="'+n+'"]').textContent = r ? won(r.sum) : '—';
       d.querySelector('[data-r="total"][data-n="'+n+'"]').textContent = r ? '약 '+num(r.total) : '—';
     });
     if(ok){var q=PAY.quit(cur.price, first, 36, 12);
-      ex.textContent='예: 3년 분납을 12개월째에 해지하시면 남은 분납 '+won(q.remain)+' + 위약벌 '+won(q.fee)+' = 약 '+man(Math.round(q.sum/10000))+'입니다.'; ex.hidden=false;
+      ex.textContent='예: 3년 분납을 12개월째에 해지하시면 남은 분납 '+won(q.remain)+'과 위약벌(남은 '+q.left+'개월 × 월 유지보수 × 30%)을 내십니다.'; ex.hidden=false;
     } else { ex.hidden=true; }
   }
   function open(name, price){
