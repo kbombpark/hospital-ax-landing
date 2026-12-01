@@ -399,6 +399,10 @@ td small{display:block;font-size:13px;font-weight:500;color:var(--muted)}
 .rule-ol{margin:0;padding-left:24px;display:flex;flex-direction:column;gap:8px;font-size:16.5px;color:var(--body);line-height:1.6;max-width:80ch}
 .rule-ol b{color:var(--ink)}
 @media (max-width:640px){.rule-l{grid-template-columns:1fr}}
+.spec2{list-style:none;margin:0;padding:12px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.spec2 li{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;color:var(--body)}
+.spec2 li b{color:var(--ink);font-weight:700;text-align:right}
+.spec2 li.no b{color:var(--faint);font-weight:500}
 </style>
 
 <div class="hero">
@@ -462,7 +466,7 @@ td small{display:block;font-size:13px;font-weight:500;color:var(--muted)}
       <div class="who"><b>밤·주말 문의를 놓치고 있는 병원</b></div>
       <ul class="rc">
         <li data-p="chat"><span class="dot" aria-hidden="true"></span><span class="rn">앤서미(상담봇)<small>대화 월 1,000건</small></span><b>5만</b></li>
-        <li data-p="sms"><span class="dot" aria-hidden="true"></span><span class="rn">문자 자동화<small>매출 시나리오 3개</small></span><b>4만</b></li>
+        <li data-p="sms"><span class="dot" aria-hidden="true"></span><span class="rn">문자 자동화<small>AI Curation</small></span><b>4만</b></li>
         <li data-p="content"><span class="dot" aria-hidden="true"></span><span class="rn">콘텐츠<small>글 월 10건 · 주 2~3건</small></span><b>3만</b></li>
       </ul>
       <div class="tot">
@@ -478,12 +482,12 @@ td small{display:block;font-size:13px;font-weight:500;color:var(--muted)}
       <div class="who"><b>광고를 하면서 재방문까지 챙기고 싶은 병원</b></div>
       <ul class="rc">
         <li data-p="chat"><span class="dot" aria-hidden="true"></span><span class="rn">앤서미(상담봇)<small>대화 월 1,500건</small></span><b>10만</b></li>
-        <li data-p="sms"><span class="dot" aria-hidden="true"></span><span class="rn">문자 자동화<small>매출 시나리오 10개</small></span><b>8만</b></li>
+        <li data-p="sms"><span class="dot" aria-hidden="true"></span><span class="rn">문자 자동화<small>AI Curation</small></span><b>4만</b></li>
         <li data-p="content"><span class="dot" aria-hidden="true"></span><span class="rn">콘텐츠<small>글 월 20건 · 주 5건 정도</small></span><b>6만</b></li>
       </ul>
       <div class="tot">
-        <p class="was"><span>따로 쓰면</span> <s>24만 원</s> <em>4만 원 할인</em></p>
-        <div class="price"><span class="won">20만</span><span class="unit">원 / 월</span></div>
+        <p class="was"><span>따로 쓰면</span> <s>20만 원</s> <em>4만 원 할인</em></p>
+        <div class="price"><span class="won">16만</span><span class="unit">원 / 월</span></div>
       </div>
       <a class="btn primary" href="#start">상담 신청</a>
     </article>
@@ -494,12 +498,12 @@ td small{display:block;font-size:13px;font-weight:500;color:var(--muted)}
       <div class="who"><b>광고 문의가 몰리거나 시술이 많은 병원</b></div>
       <ul class="rc">
         <li data-p="chat"><span class="dot" aria-hidden="true"></span><span class="rn">앤서미(상담봇)<small>대화 월 2,000건</small></span><b>15만</b></li>
-        <li data-p="sms"><span class="dot" aria-hidden="true"></span><span class="rn">문자 자동화<small>매출 시나리오 제한 없음</small></span><b>12만</b></li>
+        <li data-p="sms"><span class="dot" aria-hidden="true"></span><span class="rn">문자 자동화<small>AI Curation</small></span><b>4만</b></li>
         <li data-p="content"><span class="dot" aria-hidden="true"></span><span class="rn">콘텐츠<small>글 월 40건 · 매일 1~2건</small></span><b>9만</b></li>
       </ul>
       <div class="tot">
-        <p class="was"><span>따로 쓰면</span> <s>36만 원</s> <em>6만 원 할인</em></p>
-        <div class="price"><span class="won">30만</span><span class="unit">원 / 월</span></div>
+        <p class="was"><span>따로 쓰면</span> <s>28만 원</s> <em>6만 원 할인</em></p>
+        <div class="price"><span class="won">22만</span><span class="unit">원 / 월</span></div>
       </div>
       <a class="btn" href="#start">상담 신청</a>
     </article>
@@ -521,11 +525,11 @@ td small{display:block;font-size:13px;font-weight:500;color:var(--muted)}
     <thead><tr><th style="min-width:200px"></th><th>스타트</th><th class="pick">그로스</th><th>프로</th></tr></thead>
     <tbody>
       <tr><th>앤서미(상담봇)</th><td class="n"><b>5만 원</b><small>대화 월 1,000건</small></td><td class="n pick"><b>10만 원</b><small>대화 월 1,500건</small></td><td class="n"><b>15만 원</b><small>대화 월 2,000건</small></td></tr>
-      <tr><th>문자 자동화</th><td class="n"><b>4만 원</b><small>매출 시나리오 3개</small></td><td class="n pick"><b>8만 원</b><small>매출 시나리오 10개</small></td><td class="n"><b>12만 원</b><small>매출 시나리오 제한 없음</small></td></tr>
+      <tr><th>문자 자동화 (AI Curation)</th><td class="n"><b>4만 원</b><small>요금제와 관계없이 같음</small></td><td class="n pick"><b>4만 원</b><small>요금제와 관계없이 같음</small></td><td class="n"><b>4만 원</b><small>요금제와 관계없이 같음</small></td></tr>
       <tr><th>콘텐츠 자동 생성·SNS 관리</th><td class="n"><b>3만 원</b><small>글 월 10건</small></td><td class="n pick"><b>6만 원</b><small>글 월 20건</small></td><td class="n"><b>9만 원</b><small>글 월 40건</small></td></tr>
       <tr><th>두 가지를 함께 쓰면</th><td class="n">1만 원 할인</td><td class="n pick">2만 원 할인</td><td class="n">3만 원 할인</td></tr>
-      <tr><th>세 가지를 모두 쓰면</th><td class="n big">10만 원<small>2만 원 할인</small></td><td class="n big pick">20만 원<small>4만 원 할인</small></td><td class="n big">30만 원<small>6만 원 할인</small></td></tr>
-      <tr><th>운영 안내 문자·발송 분석</th><td class="yes">무료(발송비 별도)</td><td class="yes pick">무료(발송비 별도)</td><td class="yes">무료(발송비 별도)</td></tr>
+      <tr><th>세 가지를 모두 쓰면</th><td class="n big">10만 원<small>2만 원 할인</small></td><td class="n big pick">16만 원<small>4만 원 할인</small></td><td class="n big">22만 원<small>6만 원 할인</small></td></tr>
+      <tr><th>지금 쓰시던 1stCRM 문자 기능</th><td class="yes">무료(발송비 별도)</td><td class="yes pick">무료(발송비 별도)</td><td class="yes">무료(발송비 별도)</td></tr>
       <tr><th>한도에 닿으면</th><td>추가 요금 없음</td><td class="pick">추가 요금 없음</td><td>추가 요금 없음</td></tr>
     </tbody>
   </table></div>
@@ -542,6 +546,7 @@ td small{display:block;font-size:13px;font-weight:500;color:var(--muted)}
         <div class="top"><h3>기본</h3></div>
         <div class="price"><span class="won">500만</span><span class="unit">원</span></div>
         <p class="d">병원 홈페이지를 만들어 드립니다. 시술 페이지, 관리자 화면, 문의 접수가 들어 있습니다.</p>
+        <ul class="spec2"><li><span>페이지</span><b>70페이지 미만</b></li><li class="no"><span>차트(EMR) 연동</span><b>없음</b></li><li class="no"><span>다국어</span><b>없음</b></li></ul>
         <div class="inst">
           <span class="sub">나눠 내면 예: 선납금&nbsp;250만 원 + 월&nbsp;76,000원(3년)</span>
           <button type="button" class="pay-btn" data-pay="기본" data-price="500">분납 프로그램 보기</button>
@@ -551,6 +556,7 @@ td small{display:block;font-size:13px;font-weight:500;color:var(--muted)}
         <div class="top"><h3>연동</h3><span class="tag">차트 연동</span></div>
         <div class="price"><span class="won">1,000만</span><span class="unit">원</span></div>
         <p class="d">기본에 더해, 홈페이지 문의가 1stCRM 차트에 바로 등록됩니다.</p>
+        <ul class="spec2"><li><span>페이지</span><b>100페이지 내외</b></li><li><span>차트(EMR) 연동</span><b>포함</b></li><li><span>다국어</span><b>1개 언어 선택</b></li></ul>
         <div class="inst">
           <span class="sub">나눠 내면 예: 선납금&nbsp;500만 원 + 월&nbsp;153,000원(3년)</span>
           <button type="button" class="pay-btn" data-pay="연동" data-price="1000">분납 프로그램 보기</button>
@@ -560,6 +566,7 @@ td small{display:block;font-size:13px;font-weight:500;color:var(--muted)}
         <div class="top"><h3>글로벌</h3><span class="tag">차트 연동</span></div>
         <div class="price"><span class="won">1,500만</span><span class="unit">원</span></div>
         <p class="d">연동에 더해, 외국어 홈페이지를 3개 언어까지 만들어 드립니다.</p>
+        <ul class="spec2"><li><span>페이지</span><b>150페이지 이상</b></li><li><span>차트(EMR) 연동</span><b>포함</b></li><li><span>다국어</span><b>최대 3개 언어 선택</b></li></ul>
         <div class="inst">
           <span class="sub">나눠 내면 예: 선납금&nbsp;750만 원 + 월&nbsp;229,000원(3년)</span>
           <button type="button" class="pay-btn" data-pay="글로벌" data-price="1500">분납 프로그램 보기</button>
@@ -591,7 +598,7 @@ td small{display:block;font-size:13px;font-weight:500;color:var(--muted)}
     <li>분납은 선납금(0원부터)을 먼저 내고, 나머지를 1년·2년·3년 중 고르신 기간 동안 나눠 내는 방식입니다. 각 등급의 "분납 프로그램 보기"에서 선납금을 넣어 매달 금액과 약정 중 해지 조건을 확인하실 수 있습니다.</li>
     <li>앤서미(상담봇)·문자 자동화·콘텐츠는 월 요금제에 가입하셔야 이용하실 수 있습니다(서비스 하나는 월 3만 원부터, 세 가지 모두는 월 10만 원부터). 홈페이지 제작비에는 앤서미(상담봇) 설치가 들어 있고, 연동 등급에는 차트 연동 작업까지 들어 있습니다.</li>
     <li>1stCRM 차트를 쓰지 않는 병원은 디자인 수준에 따라 고르실 수 있습니다. 기본 500만 · 맞춤 700만 · 브랜드 900만 원.</li>
-    <li>다지점, 80페이지 이상, 다국어 4개 이상은 별도 견적입니다.</li>
+    <li>다지점, 다국어 4개 이상은 별도 견적입니다.</li>
   </ul>
 
   <h3 class="sub-h">수정 요청</h3>
@@ -612,6 +619,7 @@ td small{display:block;font-size:13px;font-weight:500;color:var(--muted)}
     <thead><tr><th style="min-width:220px">항목</th><th style="min-width:160px">금액</th><th>내용</th></tr></thead>
     <tbody>
       <tr><th>다른 곳에서 만든 홈페이지에 앤서미(상담봇) 설치</th><td class="n">50만 원 (1회)</td><td>앤서미(상담봇)이 읽을 내용 정리, 설치, 접수 알림. 12개월 안에 제작을 맡기시면 제작비에서 빼 드립니다. 저희가 만든 홈페이지는 설치비가 없습니다.</td></tr>
+      <tr><th>홈페이지 AI 영상</th><td class="n">30초 50만 원 (1회)</td><td>첫 화면이나 시술 소개에 넣는 30초 영상을 AI로 만들어 드립니다. 원하시는 등급에 더하실 수 있습니다.</td></tr>
       <tr><th>다국어 추가</th><td class="n">언어당 150만 원 (1회)</td><td>AI 번역 + 원어민 검수</td></tr>
       <tr><th>콘텐츠 케어</th><td class="n">월 +25만 원</td><td>사람 검수, 의료광고 심의 접수 4건, 발행 대행</td></tr>
       <tr><th>글로벌 운영</th><td class="n">언어당 월 +20만 원</td><td>운영하는 외국어 하나마다</td></tr>
@@ -708,25 +716,25 @@ td small{display:block;font-size:13px;font-weight:500;color:var(--muted)}
         <div class="prod-n"><h3 id="prod-sms">문자 자동화</h3><span class="where">1stCRM 차트에서</span></div>
       </div>
       <p class="hook">넉 달 전 환자, 기억하시나요?</p>
-      <p class="one">차트를 보고 누구에게, 어떤 문자를, 언제 보낼지 AI가 먼저 제안합니다. 승인하시면 문자 수신에 동의한 환자에게 자동으로 보냅니다.</p>
+      <p class="one">차트를 보고 누구에게, 어떤 문자를, 언제 보낼지 AI가 먼저 제안합니다. 승인하시면 문자 수신에 동의한 환자에게 자동으로 보냅니다. 지금 1stCRM에서 쓰시는 문자 기능은 그대로 무료이고, AI Curation 기능을 쓰실 때부터 요금이 붙습니다.</p>
       <details class="spec-d"><summary>할 수 있는 일과 한도 자세히</summary>
       <dl class="feat">
         <div><dt>보낼 환자 고르기</dt><dd>차트 기록을 보고 이번에 문자를 받을 환자를 AI가 골라 드립니다. 예: 보톡스 시술 후 4개월이 지난 분</dd></div>
         <div><dt>문구 제안</dt><dd>병원 말투에 맞는 문자 문구를 AI가 먼저 써 드립니다.</dd></div>
         <div><dt>보낼 시점 제안</dt><dd>언제 보내면 좋을지 시점을 함께 제안합니다.</dd></div>
         <div><dt>승인하면 자동 발송</dt><dd>실장님이 확인하고 승인하면, 그다음부터는 조건에 맞는 환자에게 자동으로 나갑니다.</dd></div>
-        <div><dt>매출 시나리오</dt><dd>시술 주기에 맞춘 재방문 안내, 오래 오지 않은 환자 안내, 이벤트 안내처럼 재방문을 권하는 문자입니다. 요금제마다 켤 수 있는 개수가 다릅니다.</dd></div>
+        <div><dt>매출 시나리오</dt><dd>시술 주기에 맞춘 재방문 안내, 오래 오지 않은 환자 안내, 이벤트 안내처럼 재방문을 권하는 문자입니다. AI Curation에 들어 있습니다.</dd></div>
         <div><dt>성과 리포트</dt><dd>문자를 받은 환자와 받지 않은 환자를 나눠, 문자 뒤 예약·내원이 얼마나 달라졌는지 보여 드립니다.</dd></div>
-        <div><dt>운영 안내 문자는 무료</dt><dd>예약 확정, 리마인드, 노쇼 재예약, 수술 후 케어, 회차 안내 문자와 월 1회 발송 분석은 시나리오 개수에 넣지 않고 무료입니다(발송비 별도).</dd></div>
+        <div><dt>지금 쓰시던 문자 기능은 무료</dt><dd>예약 확정, 리마인드, 노쇼 재예약, 수술 후 케어, 회차 안내 문자와 월 1회 발송 분석 등 지금 1stCRM에서 쓰시는 문자 기능은 그대로 무료입니다(발송비 별도).</dd></div>
       </dl>
       <dl class="spec">
         <div><dt>관리하는 곳</dt><dd>1stCRM</dd></div>
-        <div><dt>요금제별 한도</dt><dd>매출 시나리오 3 · 10개 · 제한 없음<small>스타트 · 그로스 · 프로</small></dd></div>
-        <div><dt>한도에 닿으면</dt><dd>켜 둔 시나리오는 계속 발송<small>더 켜려면 요금제를 올리시면 됩니다 · 추가 요금 없음</small></dd></div>
+        <div><dt>요금이 붙는 것</dt><dd>AI Curation<small>받을 환자·문구·시점 제안, 매출 시나리오, 발송 뒤 리포트</small></dd></div>
+        <div><dt>요금</dt><dd>요금제와 관계없이 월 4만 원<small>스타트 · 그로스 · 프로 모두 같음</small></dd></div>
         <div><dt>이용</dt><dd>1stCRM 차트를 쓰는 병원</dd></div>
         <div><dt>발송비</dt><dd>문자·알림톡 발송 실비 별도</dd></div>
       </dl></details>
-      <p class="from"><span class="fl">월 요금</span><b>4만 원<small>부터</small></b><span class="ft">스타트 4만 · 그로스 8만 · 프로 12만 원</span></p>
+      <p class="from"><span class="fl">AI Curation 월 요금</span><b>4만 원</b><span class="ft">요금제와 관계없이 같은 금액</span></p>
     </article>
     <article data-p="content" aria-labelledby="prod-content">
       <div class="ph" aria-hidden="true"><b>IMG</b><span>글 작성·예약 업로드 화면</span></div>
@@ -808,7 +816,7 @@ td small{display:block;font-size:13px;font-weight:500;color:var(--muted)}
     <div class="more-b">
     <div class="how">
       <div><h3>첫 달은 모두 스타트로</h3><p>고르신 AI 서비스는 첫 달에 모두 스타트 요금(세 가지 모두 쓰시면 월 10만 원)으로 사용량 제한 없이 쓰십니다. 두 번째 달부터 실제 사용량을 보고 서비스마다 요금제를 고르시고, 고르지 않으시면 스타트로 이어집니다.</p></div>
-      <div><h3>한도에 닿아도 추가 요금 없음</h3><p>한도에 닿으면 그달에는 앤서미(상담봇)이 답변 대신 상담 신청 폼을 보여 주고, 콘텐츠는 다음 결제일부터 다시 만듭니다. 문자는 켜 둔 시나리오가 그대로 나갑니다. 한도의 80%를 쓰면 알림톡으로 미리 알려 드립니다.</p></div>
+      <div><h3>한도에 닿아도 추가 요금 없음</h3><p>한도에 닿으면 그달에는 앤서미(상담봇)이 답변 대신 상담 신청 폼을 보여 주고, 콘텐츠는 다음 결제일부터 다시 만듭니다. 문자 자동화(AI Curation)는 요금제와 관계없이 월 4만 원이고 멈추지 않습니다. 한도의 80%를 쓰면 알림톡으로 미리 알려 드립니다.</p></div>
       <div><h3>1stCRM이 없어도 시작</h3><p>앤서미(상담봇)과 콘텐츠는 1stCRM 차트를 쓰지 않는 병원도 이용하실 수 있습니다. 문자 자동화는 1stCRM 차트와 함께 쓰는 서비스라, 빼고 고르시면 됩니다. 앤서미(상담봇)과 콘텐츠를 함께 쓰시면 월 7만 원부터입니다.</p></div>
     </div>
     </div>
@@ -822,7 +830,7 @@ td small{display:block;font-size:13px;font-weight:500;color:var(--muted)}
       <li><h3>환자를 알아보는 앤서미(상담봇)</h3><p>환자가 본인 인증을 하면 예약 내역을 알려 드리고, 원하는 예약 시간은 실장님께 바로 전달합니다.</p></li>
       <li><h3>문의부터 예약까지 한눈에</h3><p>홈페이지 문의가 예약으로 이어졌는지 리포트로 보여 드리고, 실장님 화면에는 고객 이력이 함께 나옵니다.</p></li>
     </ol>
-    <p class="small">차트 연동은 연동 등급 홈페이지(1,000만 원)로 제작하시면 이용하실 수 있습니다.</p>
+    <p class="small">차트 연동은 연동·글로벌 등급 홈페이지(1,000만·1,500만 원)로 제작하시면 이용하실 수 있습니다.</p>
     </div>
     </details>
   </div>
@@ -831,12 +839,12 @@ td small{display:block;font-size:13px;font-weight:500;color:var(--muted)}
 <section id="faq" aria-labelledby="faq-h">
   <div class="sec-head c"><span class="k">자주 묻는 질문</span><h2 id="faq-h">요금이 궁금하신가요?</h2></div>
   <div class="faq">
-    <details><summary>서비스를 하나만 써도 되나요?</summary><p>됩니다. 앤서미(상담봇), 문자 자동화, 콘텐츠 중 필요한 것만 고르실 수 있습니다. 두 가지 이상 함께 쓰시면 두 번째 서비스부터 요금제에 따라 1·2·3만 원씩 할인되어, 세 가지를 모두 쓰시면 월 10·20·30만 원입니다.</p></details>
-    <details><summary>한도를 다 쓰면 추가 요금이 나오나요?</summary><p>나오지 않습니다. 한도에 닿으면 그달에는 앤서미(상담봇)이 답변 대신 상담 신청 폼을 보여 주고, 콘텐츠는 다음 결제일부터 다시 만듭니다. 문자는 시나리오 개수만 정해져 있어, 켜 둔 시나리오는 그대로 나갑니다. 한도의 80%를 쓰면 알림톡으로 미리 알려 드리고, 그달 중에도 그 서비스의 요금제만 올리실 수 있습니다(차액은 남은 날짜만큼).</p></details>
+    <details><summary>서비스를 하나만 써도 되나요?</summary><p>됩니다. 앤서미(상담봇), 문자 자동화, 콘텐츠 중 필요한 것만 고르실 수 있습니다. 두 가지 이상 함께 쓰시면 두 번째 서비스부터 요금제에 따라 1·2·3만 원씩 할인되어, 세 가지를 모두 쓰시면 월 10·16·22만 원입니다.</p></details>
+    <details><summary>한도를 다 쓰면 추가 요금이 나오나요?</summary><p>나오지 않습니다. 한도에 닿으면 그달에는 앤서미(상담봇)이 답변 대신 상담 신청 폼을 보여 주고, 콘텐츠는 다음 결제일부터 다시 만듭니다. 문자 자동화(AI Curation)는 요금제와 관계없이 월 4만 원이고 한도에 따라 멈추지 않습니다. 한도의 80%를 쓰면 알림톡으로 미리 알려 드리고, 그달 중에도 그 서비스의 요금제만 올리실 수 있습니다(차액은 남은 날짜만큼).</p></details>
     <details><summary>어떤 요금제를 골라야 할지 모르겠어요.</summary><p>처음에는 고르지 않으셔도 됩니다. 첫 달은 모두 스타트 요금(세 가지 모두 쓰시면 월 10만 원)으로 사용량 제한 없이 쓰시고, 첫 달 사용량을 보고 두 번째 달부터 서비스마다 맞는 요금제를 고르시면 됩니다. 고르지 않으시면 스타트로 이어집니다.</p></details>
     <details><summary>1stCRM 차트를 쓰지 않아도 이용할 수 있나요?</summary><p>네. 독립적인 홈페이지와 앤서미(상담봇), 콘텐츠 자동 생성 기능은 이용하실 수 있습니다. 다만 고객 정보(EMR) 연동은 되지 않습니다.</p></details>
     <details><summary>약정이 있나요?</summary><p>월 요금제는 약정이 없습니다. 홈페이지를 분납으로 제작하신 경우에만 고르신 분납 기간(1·2·3년)이 약정 기간이 됩니다.</p></details>
-    <details><summary>차트 연동은 어떻게 이용하나요?</summary><p>차트 연동은 1stCRM 차트를 함께 쓰시는 병원에서 이용하실 수 있습니다. 연동 등급(1,000만 원)으로 홈페이지를 만들면 처음부터 1stCRM 차트와 이어집니다. 지금 신청하실 수 있습니다.</p></details>
+    <details><summary>차트 연동은 어떻게 이용하나요?</summary><p>차트 연동은 1stCRM 차트를 함께 쓰시는 병원에서 이용하실 수 있습니다. 연동 등급(1,000만 원)이나 글로벌 등급(1,500만 원)으로 홈페이지를 만들면 처음부터 1stCRM 차트와 이어집니다. 지금 신청하실 수 있습니다.</p></details>
     <details><summary>다른 곳에서 만든 홈페이지에도 앤서미(상담봇)을 붙일 수 있나요?</summary><p>붙일 수 있습니다. 설치비 50만 원(1회)이 들고, 12개월 안에 홈페이지 제작을 맡기시면 설치비는 제작비에서 빼 드립니다.</p></details>
     <details><summary>홈페이지 수정은 따로 돈이 드나요?</summary><p>병원에서 AI 편집기로 직접 고치시면 월 유지보수 안에서 횟수 제한도, 추가 비용도 없습니다. 저희에게 맡기시는 수정은 종류에 따라 비용을 받습니다. 맡기시는 수정 가운데 <b>작업이 2시간을 넘거나, 한 번에 페이지 3개를 넘게 바꾸거나, 메뉴 구조·레이아웃·디자인이 바뀌거나, 새 기능·외부 연동이 필요한 큰 수정</b>은 먼저 협의합니다. 요청하신 뒤 1영업일 안에 큰 수정인지 알려 드리고, 3영업일 안에 견적을 드리며, 승인하신 뒤에만 진행합니다. 만들어 드린 기능의 오류는 무료로 고칩니다. 자세한 기준은 홈페이지 제작비 아래 "유지보수 규정 보기"에 있습니다.</p></details>
     <details><summary>문자 발송비도 요금제에 들어 있나요?</summary><p>들어 있지 않습니다. 문자·알림톡 발송비, 의료광고 심의 수수료, 도메인은 실비로 따로 듭니다. 1stCRM 차트 이용료도 별도입니다.</p></details>
@@ -955,7 +963,7 @@ var PAY = {
 })();
 /* 월 요금: 서비스별 요금(만 원). 함께 쓰면 두 번째 서비스부터 스타트 1만 · 그로스 2만 · 프로 3만 원씩 할인. */
 var PLAN = {
-  price: {chat: [5, 10, 15], sms: [4, 8, 12], content: [3, 6, 9]},
+  price: {chat: [5, 10, 15], sms: [4, 4, 4], content: [3, 6, 9]},
   unit: [1, 2, 3],
   total: function (sel, t) {
     var sum = 0, n = 0, k;
