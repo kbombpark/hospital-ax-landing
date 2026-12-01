@@ -5,6 +5,8 @@
 <meta name="robots" content="noindex,nofollow">
 <title>1stCRM 홈페이지·AI</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/toss/tossface@1.6.1/dist/tossface.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap">
 <style>
 /* Layout: 고객용 서비스 랜딩. 옅은 파랑 첫 화면 → 고민 6가지 → [1 홈페이지 제작] 왜 1stCRM인가(남색 띠, 비교표) → 제작 내용(소개 + 제작비에 들어 있는 것) → 등급별 제작비 카드 3장(전체 폭) → 모든 등급 공통 월 유지보수(옅은 파랑 블록) → [2 AI 서비스] 상품 카드 3장(앤서미(상담봇) 파랑·문자 자동화 초록·콘텐츠 보라, 사양에 요금제별 한도) → 월 요금제 → 시작 4단계(상담 → 계약 → 제작·설정 후 확인 → 첫 달) → 자주 묻는 질문 → 상담 안내. 1stCRM 요금 안내 페이지와 같은 색·서체 */
@@ -469,6 +471,206 @@ footer .logo{margin-right:0}
 /* 유지보수 규정 요약 */
 .limits li b{color:var(--ink);margin-right:4px}
 .lim-n{font-size:13.5px;color:var(--muted)}
+
+/* ===== 디자인 리프레시 (레퍼런스: 애프터닥·닥터팔레트) =====
+   이 블록만 지우면 이전 디자인으로 돌아갑니다. 문구·스크립트·id는 그대로입니다. */
+:root{
+  --paper:#F5F7FB; --tint:#EEF4FF; --line:#E8ECF3; --line2:#D5DCE7;
+  --blue:#3D7BFF; --blue-d:#2462F0; --blue-t:#1F5BE0; --fill:#2E6BFF; --fill-h:#1F58E6;
+  --soft:#ECF4FE; --plat-b:#DFEBFD; --lav:#EDF3FF; --on-grad:#FFFFFF; --on-grad-m:rgba(255,255,255,.84);
+  --grad:linear-gradient(135deg,#3D7BFF 0%,#1F58E6 100%);
+  --hero-bg:radial-gradient(55% 65% at 12% 8%,#DCE7FF 0%,transparent 70%),radial-gradient(50% 60% at 92% 18%,#ECE5FF 0%,transparent 70%),linear-gradient(180deg,#F8FAFF 0%,#FFFFFF 100%);
+  --shadow:0 2px 6px rgba(30,60,140,.05),0 20px 44px rgba(30,60,140,.10);
+  --shadow-s:0 1px 2px rgba(30,60,140,.04),0 8px 22px rgba(30,60,140,.06);
+  --glow:0 8px 20px rgba(46,107,255,.28);
+  --r:12px; --rl:20px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --soft:#121826; --plat-b:#132238; --lav:#131C30; --on-grad:#FFFFFF; --on-grad-m:rgba(255,255,255,.84);
+  --grad:linear-gradient(135deg,#4C86FF 0%,#2B5FE6 100%);
+  --hero-bg:radial-gradient(55% 65% at 12% 8%,#16264A 0%,transparent 70%),radial-gradient(50% 60% at 92% 18%,#231A44 0%,transparent 70%),linear-gradient(180deg,#0E1116 0%,#0E1116 100%);
+  --shadow-s:0 1px 2px rgba(0,0,0,.3),0 8px 22px rgba(0,0,0,.3); --glow:0 8px 20px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{
+  --soft:#121826; --plat-b:#132238; --lav:#131C30; --on-grad:#FFFFFF; --on-grad-m:rgba(255,255,255,.84);
+  --grad:linear-gradient(135deg,#4C86FF 0%,#2B5FE6 100%);
+  --hero-bg:radial-gradient(55% 65% at 12% 8%,#16264A 0%,transparent 70%),radial-gradient(50% 60% at 92% 18%,#231A44 0%,transparent 70%),linear-gradient(180deg,#0E1116 0%,#0E1116 100%);
+  --shadow-s:0 1px 2px rgba(0,0,0,.3),0 8px 22px rgba(0,0,0,.3); --glow:0 8px 20px rgba(0,0,0,.35)}
+body{background:var(--surface)}
+
+/* 버튼 */
+.btn{border-radius:12px;transition:background-color .15s,border-color .15s,color .15s,transform .15s,box-shadow .15s}
+.btn.primary{box-shadow:var(--glow)}
+.btn.primary:hover{transform:translateY(-1px)}
+.btn.sm{border-radius:10px;box-shadow:none}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.btn.primary:hover{transform:none}}
+
+/* 첫 화면: 가운데 제목 + 아래 큰 예시 화면 */
+.hero{background:var(--hero-bg)}
+.hero-in{grid-template-columns:minmax(0,1fr);justify-items:center;gap:56px;padding-block:56px 104px;text-align:center}
+.hero-txt{align-items:center;max-width:780px;gap:22px}
+.eyebrow{font-size:14px;color:var(--blue-t);background:color-mix(in srgb,var(--surface) 75%,transparent);border:1px solid var(--line);border-radius:999px;padding:6px 16px}
+.hero h1{font-size:58px;line-height:1.2;letter-spacing:-.04em}
+.hero h1 em{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:19px;margin-inline:auto;max-width:36em}
+.acts{justify-content:center}
+.mock{width:100%;max-width:980px;flex-direction:row;align-items:center;padding:56px 32px 32px;text-align:left;background:color-mix(in srgb,var(--surface) 60%,transparent);border:1px solid color-mix(in srgb,var(--surface) 80%,transparent);border-radius:28px;box-shadow:var(--shadow);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.mock-lab{top:20px;left:32px;right:auto;font-size:13px}
+.card{border-radius:16px;border-color:var(--line);box-shadow:var(--shadow-s)}
+.chat,.chart{width:auto;flex:1 1 0;align-self:center}
+.pipe{flex:none;width:112px;padding:0 10px;text-align:center;gap:6px;font-size:13px;line-height:1.4}
+.pipe::before{display:none}
+.pipe::after{content:"→";width:auto;height:auto;background:none;font-size:24px;line-height:1;color:var(--blue)}
+.next{border-radius:10px}
+
+/* 섹션 공통 */
+.blk{padding-block:112px}
+.blk.alt{background:var(--soft);border-block:0}
+.blk > .wrap > .sec-head,.band > .wrap > .sec-head{align-self:center;text-align:center;align-items:center;max-width:760px}
+.sec-head{gap:14px}
+.sec-head h2{font-size:40px;line-height:1.3;letter-spacing:-.035em}
+.sec-head p{font-size:17.5px}
+.k{align-self:flex-start;font-size:14px;background:var(--tint);border-radius:999px;padding:5px 14px;line-height:1.5}
+.sec-head.c .k,.blk > .wrap > .sec-head .k,.band > .wrap > .sec-head .k{align-self:center}
+
+/* 묶음 머리 (1 홈페이지 제작 / 2 AI 서비스): 가운데 정렬 챕터 제목 */
+.part{background:transparent;border-block:0;padding-block:120px 64px}
+.part .wrap{flex-direction:column;align-items:center;text-align:center;gap:16px;padding-block:0}
+.pn{display:inline-flex;white-space:nowrap;width:auto;height:auto;padding:6px 16px;border-radius:999px;background:var(--grad);color:var(--on-grad);font-size:13.5px;font-weight:800;letter-spacing:.08em}
+.pn::before{content:"PART 0"}
+.part .pt{align-items:center;gap:10px}
+.part .pt b{font-size:46px;line-height:1.25;letter-spacing:-.04em;color:var(--ink)}
+.part .pt span{font-size:18px;color:var(--muted)}
+.part .pt::after{content:"";align-self:center;width:40px;height:4px;border-radius:2px;background:var(--grad);margin-top:14px}
+.part + .blk{padding-top:64px}
+@media (max-width:640px){.part{padding-block:80px 40px}.part .pt b{font-size:31px}.part .pt span{font-size:16px}.part + .blk{padding-top:48px}}
+
+/* 고민 */
+.pain{gap:16px}
+.pain li{gap:10px;padding:26px 24px;border-top:0;border-radius:var(--rl);background:var(--soft);border:1px solid var(--line)}
+.pain .pi{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--surface);box-shadow:var(--shadow-s);font-family:Tossface,"Apple Color Emoji","Segoe UI Emoji",sans-serif;font-style:normal;font-size:28px;line-height:1;margin-bottom:6px}
+.icta{border-radius:var(--rl);padding:24px 28px;background:linear-gradient(90deg,var(--tint),var(--lav))}
+
+/* 두 플랫폼 */
+.plat{border-radius:28px;padding:20px}
+.plat{background:linear-gradient(90deg,var(--plat-b),var(--ok-t))}
+@media (max-width:960px){.plat{background:linear-gradient(180deg,var(--plat-b),var(--ok-t))}}
+.plat-c{border:1px solid var(--line);border-radius:var(--rl);box-shadow:var(--shadow-s)}
+.ph{border-radius:14px}
+
+/* 차트 연동 띠: 남색 → 밝은 블루·라벤더 */
+.band{--navy-2:var(--surface);--navy-line:var(--line);--on-navy:var(--ink);--on-navy-m:var(--muted);--on-navy-a:var(--blue-t);background:linear-gradient(180deg,var(--soft) 0%,var(--lav) 100%)}
+.band .k{color:var(--blue-t)}
+.vs{background:var(--surface);border-radius:var(--rl);box-shadow:var(--shadow-s)}
+.vs-head > *{background:var(--soft)}
+.band .vs-row:not(.vs-head) .us{background:var(--tint)}
+.why li{border-radius:16px;box-shadow:var(--shadow-s)}
+.band .ph{background:var(--tint);border-color:color-mix(in srgb,var(--blue-t) 40%,transparent);color:var(--blue-t)}
+.band .icta{background:var(--surface);box-shadow:var(--shadow-s)}
+
+/* 홈페이지 제작비 */
+.tiers-h{border-bottom:1px solid var(--line)}
+.tier{border-radius:var(--rl);box-shadow:var(--shadow-s)}
+.tier.pick{box-shadow:0 0 0 5px var(--tint),var(--shadow)}
+.upkeep{border:0;border-radius:var(--rl);background:linear-gradient(120deg,var(--tint),var(--lav))}
+.limits,.addon{border-radius:16px}
+dialog.pay{border-radius:var(--rl)}
+
+/* AI 상품 카드 */
+.prod{border-top:1px solid var(--line);border-radius:var(--rl);box-shadow:var(--shadow-s)}
+.prod-ic{border-radius:14px}
+.from{border-radius:0 0 19px 19px}
+
+/* 요금제 */
+.plan{background:var(--surface);border-radius:var(--rl);box-shadow:var(--shadow-s)}
+.plan.pick{box-shadow:0 0 0 5px var(--tint),var(--shadow)}
+.m1 li{border-radius:16px;box-shadow:var(--shadow-s)}
+
+/* 시작 4단계 */
+.steps li{border:0;border-radius:var(--rl);background:var(--soft);padding:28px 26px}
+.steps li::before{width:40px;height:40px;border-radius:12px;background:var(--grad);color:var(--on-grad);font-size:16px}
+
+/* 자주 묻는 질문 */
+.faq{border-top:0;gap:10px}
+.faq details{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding-inline:22px}
+.faq summary{padding:20px 0}
+.faq details p{padding:0 0 22px}
+
+/* 상담 안내 */
+.cta{background:var(--grad);border-radius:28px;padding:64px 56px;box-shadow:var(--glow)}
+.cta h2{color:var(--on-grad);font-size:32px}
+.cta p{color:var(--on-grad-m)}
+.cta .btn.primary{background:#FFFFFF;border-color:#FFFFFF;color:#2E6BFF;box-shadow:none}
+.cta .btn.primary:hover{background:#F1F5FF;border-color:#F1F5FF;color:#1F58E6}
+
+/* 두 플랫폼: 카드와 연동 영역 사이 간격, 화살표 점선 */
+.plat{column-gap:24px}
+.pl-line{background:none}
+.pl-line::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--blue-t),var(--ok));-webkit-mask:repeating-linear-gradient(90deg,#000 0 7px,transparent 7px 12px);mask:repeating-linear-gradient(90deg,#000 0 7px,transparent 7px 12px)}
+@media (max-width:960px){
+  .plat{row-gap:16px}
+  .pl-line::before{background:linear-gradient(180deg,var(--blue-t),var(--ok));-webkit-mask:repeating-linear-gradient(180deg,#000 0 7px,transparent 7px 12px);mask:repeating-linear-gradient(180deg,#000 0 7px,transparent 7px 12px)}
+}
+
+/* 하단 고정 상담 버튼 (중간 상담 띠 대신). 첫 화면과 마지막 상담 안내가 보일 때는 숨김 */
+.stick{display:block;transition:opacity .2s,transform .2s}
+.stick.hide{opacity:0;transform:translateY(16px);pointer-events:none}
+@media (min-width:641px){
+  .stick{position:fixed;right:max(24px,env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:20}
+  .stick .btn{min-height:56px;padding:0 30px;border:0;border-radius:999px;background:var(--grad);font-size:16.5px;box-shadow:0 12px 30px rgba(46,107,255,.35)}
+  .stick .btn:hover{background:var(--grad);filter:brightness(1.06)}
+}
+@media (prefers-reduced-motion:reduce){.stick{transition:none}}
+
+/* 첫 화면 예시: 1stCRM 차트 예약표(일 보기, 생략판) */
+.cal{padding:12px 16px 18px;display:flex;flex-direction:column;gap:10px}
+.cal-bar{display:flex;align-items:center;gap:8px;font-size:13.5px}
+.cal-bar b{color:var(--ink);font-weight:700}
+.cal-nav{display:inline-grid;place-items:center;width:24px;height:24px;border:1px solid var(--line);border-radius:6px;color:var(--muted);font-size:14px;line-height:1}
+.cal-seg{margin-left:auto;display:inline-flex;gap:2px;padding:2px;border-radius:8px;background:var(--paper)}
+.cal-seg i{font-style:normal;font-size:12px;color:var(--faint);padding:1px 8px;border-radius:6px}
+.cal-seg i.on{background:var(--surface);color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.cal-head,.cal-body{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr)}
+.cal-head span{font-size:12.5px;font-weight:700;color:var(--ink);text-align:center;padding-bottom:6px;border-bottom:1px solid var(--line2)}
+.cal-head span:first-child{border-bottom-color:transparent}
+.cal-body{grid-auto-rows:30px;position:relative;background:repeating-linear-gradient(to bottom,transparent 0 29px,var(--line) 29px 30px);background-position:44px 0;background-size:calc(100% - 44px) 100%;background-repeat:no-repeat}
+.cal-body::after{content:"";position:absolute;top:0;bottom:0;left:calc(44px + (100% - 44px) / 2);width:1px;background:var(--line)}
+.tm{grid-column:1;font-size:11.5px;color:var(--faint);font-variant-numeric:tabular-nums;line-height:1;padding-top:3px}
+.ev{margin:2px 4px;padding:4px 8px;border-radius:6px;background:var(--paper);border-left:3px solid var(--line2);font-size:12px;line-height:1.35;color:var(--muted);min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;position:relative;z-index:1}
+.ev b{color:var(--body);font-weight:700}
+.ev.is-new{background:var(--tint);border-left-color:var(--fill);color:var(--blue-t);white-space:normal;box-shadow:0 0 0 1.5px color-mix(in srgb,var(--fill) 45%,transparent),0 6px 14px rgba(46,107,255,.16);animation:ev-in .6s ease-out both .3s}
+.ev.is-new b{display:block;color:var(--ink);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev.is-new small{display:block;font-size:11px;color:var(--blue-t);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes ev-in{0%{opacity:0;transform:translateY(-6px) scale(.97)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ev.is-new{animation:none}}
+
+@media (max-width:760px){
+  .mock{flex-direction:column;align-items:stretch;padding:48px 16px 16px;border-radius:22px}
+  .mock-lab{left:18px}
+  .pipe{width:auto;padding:12px 0}
+  .pipe::after{content:"↓"}
+}
+@media (max-width:640px){
+  .hero h1{font-size:36px}
+  .hero-in{padding-block:24px 64px;gap:40px}
+  .lede{font-size:16.5px}
+  .sec-head h2{font-size:27px}
+  .blk{padding-block:72px}
+  .cta{padding:36px 24px;border-radius:22px}
+  .cta h2{font-size:24px}
+  .faq details{padding-inline:16px}
+}
+/* 실제 화면 캡처 (IMG 자리 대신) */
+.shot{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:left top;border-radius:14px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow-s)}
+.plat-c .shot{aspect-ratio:16/9}
+/* 두 플랫폼 카드 제목: 크게 + 포인트 색 그라데이션 */
+.plat-h{gap:10px}
+.plat-h h3{font-size:36px;line-height:1.15;letter-spacing:-.04em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;align-self:flex-start}
+.plat-c[data-pf="crm"] .plat-h h3{background-image:linear-gradient(135deg,var(--ok) 0%,color-mix(in srgb,var(--ok) 55%,#14B8A6) 100%)}
+@media (max-width:640px){.plat-h h3{font-size:30px}}
+/* 홈페이지 제작: 영상 크게 + 왼쪽 글과 높이 맞춤 */
+.home{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px 48px;align-items:stretch}
+.shot-home{align-self:stretch;height:100%;min-height:0;aspect-ratio:auto;object-fit:cover;object-position:left center}
+@media (max-width:960px){.home{grid-template-columns:1fr}.shot-home{height:auto;aspect-ratio:16/10}}
 </style>
 
 <header class="hero">
@@ -497,27 +699,34 @@ footer .logo{margin-right:0}
         </div>
       </div>
 
-      <figure class="mock" role="img" aria-label="예시 화면. 밤 11시 42분에 홈페이지 앤서미(상담봇)으로 들어온 보톡스 문의가 상담 신청으로 접수되고, 1stCRM 차트에 신규 문의로 자동 등록되는 모습" style="margin:0">
+      <figure class="mock" role="img" aria-label="예시 화면. 밤 11시 42분에 홈페이지 앤서미(상담봇)으로 들어온 보톡스 문의가 토요일 오전 10시 상담 예약으로 접수되고, 1stCRM 차트 예약표에 자동으로 들어가는 모습" style="margin:0">
         <span class="mock-lab">예시 화면 · 연동 홈페이지 기준</span>
         <div class="card chat">
           <div class="card-h"><i class="live"></i><b>AI 앤서미(상담봇)</b><span class="t">밤 11:42</span></div>
           <div class="msgs">
             <p class="m pt">보톡스 토요일에도 받을 수 있나요?</p>
-            <p class="m bot">네, 토요일은 오후 2시까지 진료합니다. 상담 신청을 남겨 주시면 상담 실장이 연락드리겠습니다.</p>
-            <p class="m pt">네, 김○○ 이름으로 신청할게요.</p>
-            <span class="got">개인정보 동의 후 상담 신청 접수</span>
+            <p class="m bot">네, 토요일은 오후 2시까지 진료합니다. 12월 5일(토)은 오전 10시, 11시 30분에 상담 자리가 있습니다.</p>
+            <p class="m pt">10시로 예약할게요. 김○○입니다.</p>
+            <span class="got">개인정보 동의 후 예약 접수</span>
           </div>
         </div>
-        <div class="pipe">차트에 자동 등록</div>
+        <div class="pipe">차트에<br>자동 예약</div>
         <div class="card chart">
-          <div class="card-h"><b>1stCRM 차트</b><span class="new">신규 문의</span></div>
-          <dl>
-            <div><dt>이름</dt><dd>김○○</dd></div>
-            <div><dt>관심 시술</dt><dd>보톡스</dd></div>
-            <div><dt>들어온 곳</dt><dd>홈페이지 앤서미(상담봇)</dd></div>
-            <div><dt>접수 시간</dt><dd>23:42</dd></div>
-          </dl>
-          <p class="next"><b>실장님 알림</b>전송 완료</p>
+          <div class="card-h"><b>1stCRM 차트 · 예약</b><span class="new">새 예약</span></div>
+          <div class="cal">
+            <div class="cal-bar"><span class="cal-nav" aria-hidden="true">‹</span><b>12월 5일 토요일</b><span class="cal-nav" aria-hidden="true">›</span><span class="cal-seg" aria-hidden="true"><i class="on">일</i><i>주</i><i>월</i></span></div>
+            <div class="cal-head"><span></span><span>상담</span><span>시술</span></div>
+            <div class="cal-body">
+              <span class="tm" style="grid-row:1">09:30</span>
+              <span class="tm" style="grid-row:2">10:00</span>
+              <span class="tm" style="grid-row:3">10:30</span>
+              <span class="tm" style="grid-row:4">11:00</span>
+              <span class="tm" style="grid-row:5">11:30</span>
+              <div class="ev" style="grid-column:3;grid-row:1/3"><b>박○○</b> 리프팅</div>
+              <div class="ev is-new" style="grid-column:2;grid-row:2/4"><b>김○○ · 보톡스 상담</b><small>홈페이지 앤서미(상담봇) 예약</small></div>
+              <div class="ev" style="grid-column:2;grid-row:5"><b>이○○</b> 재진 상담</div>
+            </div>
+          </div>
         </div>
       </figure>
     </div>
@@ -530,14 +739,13 @@ footer .logo{margin-right:0}
   <div class="wrap">
     <div class="sec-head"><span class="k">원장님·실장님의 고민</span><h2 id="pain-h">이런 일을 매일 겪고 계시지 않습니까?</h2></div>
     <ul class="pain">
-      <li><b>홈페이지를 고칠 때마다 업체에 연락해야 합니다</b><span>문구나 가격 하나를 바꾸는 데도 요청하고 기다려야 합니다.</span></li>
-      <li><b>밤·주말 문의에 답할 사람이 없습니다</b><span>진료가 끝난 뒤 들어온 홈페이지 문의는 다음 날에야 답이 나갑니다.</span></li>
-      <li><b>문의를 차트에 다시 옮겨 적습니다</b><span>홈페이지로 들어온 상담 신청을 실장님이 하나씩 차트에 입력합니다.</span></li>
-      <li><b>취소·노쇼로 빈 시간이 그대로 남습니다</b><span>오지 않은 환자에게 다시 연락하고, 빈 시간에 새 예약을 받기가 어렵습니다.</span></li>
-      <li><b>재방문할 때가 된 환자를 챙기기 어렵습니다</b><span>시술 주기가 돌아와도 먼저 연락할 여유가 없습니다.</span></li>
-      <li><b>블로그·인스타그램은 늘 뒤로 밀립니다</b><span>올려야 한다는 것은 알지만 글을 쓸 시간이 없습니다.</span></li>
+      <li><i class="pi" aria-hidden="true">🛠️</i><b>홈페이지 고칠 때마다 업체에 연락합니다</b><span>문구나 가격 하나를 바꾸는 데도 요청하고 기다려야 합니다.</span></li>
+      <li><i class="pi" aria-hidden="true">🌙</i><b>밤·주말 문의에 답할 사람이 없습니다</b><span>진료가 끝난 뒤 들어온 홈페이지 문의는 다음 날에야 답이 나갑니다.</span></li>
+      <li><i class="pi" aria-hidden="true">📝</i><b>문의를 차트에 다시 옮겨 적습니다</b><span>홈페이지로 들어온 상담 신청을 실장님이 하나씩 차트에 입력합니다.</span></li>
+      <li><i class="pi" aria-hidden="true">🗓️</i><b>취소·노쇼로 빈 시간이 그대로 남습니다</b><span>오지 않은 환자에게 다시 연락하고, 빈 시간에 새 예약을 받기가 어렵습니다.</span></li>
+      <li><i class="pi" aria-hidden="true">🔁</i><b>재방문할 때가 된 환자를 챙기기 어렵습니다</b><span>시술 주기가 돌아와도 먼저 연락할 여유가 없습니다.</span></li>
+      <li><i class="pi" aria-hidden="true">📱</i><b>블로그·인스타그램은 늘 뒤로 밀립니다</b><span>올려야 한다는 것은 알지만 글을 쓸 시간이 없습니다.</span></li>
     </ul>
-    <div class="icta"><p>이 중 하나라도 겪고 계시다면, 병원 상황부터 들려주세요.</p><a class="btn primary" href="#start">상담 신청하기</a></div>
   </div>
 </section>
 
@@ -546,7 +754,6 @@ footer .logo{margin-right:0}
     <div class="sec-head c"><span class="k">하나로 이어지는 두 플랫폼</span><h2 id="plat-h">문의는 1stSTUDIO가 받고, 재방문은 1stCRM이 챙깁니다</h2><p>홈페이지·앤서미(상담봇)·콘텐츠는 1stSTUDIO, 재방문 안내 문자는 병원이 쓰는 차트 1stCRM에서 관리합니다. 둘은 차트 연동으로 이어져, 옮겨 적지 않아도 정보가 오갑니다.</p></div>
     <div class="plat">
       <article class="plat-c" data-pf="studio" aria-labelledby="plat-studio">
-        <div class="ph" aria-hidden="true"><b>IMG</b><span>1stSTUDIO 대표 화면(홈페이지 편집·앤서미(상담봇))</span></div>
         <div class="plat-h"><h3 id="plat-studio">1stSTUDIO</h3><span>만들고, 알리고, 문의를 받는 곳</span></div>
         <ul>
           <li><b>홈페이지 생성·관리</b><span>홈페이지를 만들고, 만든 뒤에는 AI 편집기로 문구·사진·가격을 직접 고칩니다.</span></li>
@@ -561,7 +768,6 @@ footer .logo{margin-right:0}
         <small class="pl-n">연동 등급 홈페이지</small>
       </div>
       <article class="plat-c" data-pf="crm" aria-labelledby="plat-crm">
-        <div class="ph" aria-hidden="true"><b>IMG</b><span>1stCRM 대표 화면(차트·문자 승인)</span></div>
         <div class="plat-h"><h3 id="plat-crm">1stCRM</h3><span>병원이 쓰는 차트</span></div>
         <ul>
           <li><b>1stCRM 기본 기능 포함</b><span>지금 쓰시는 1stCRM의 기본 기능이 그대로 들어 있습니다.</span><span class="pb-chips"><i>예약 관리</i><i>고객 차트</i><i>상담 기록</i><i>문자 발송</i></span></li>
@@ -570,7 +776,6 @@ footer .logo{margin-right:0}
         <p class="plat-n">1stCRM 차트를 쓰는 병원에서 이용하실 수 있습니다.</p>
       </article>
     </div>
-    <div class="icta"><p>두 플랫폼을 어떻게 함께 쓰면 좋을지 안내해 드립니다.</p><a class="btn primary" href="#start">상담 신청하기</a></div>
   </div>
 </section>
 
@@ -597,7 +802,6 @@ footer .logo{margin-right:0}
       <div class="vs-row" role="row"><b role="rowheader">성과 확인</b><span class="them" role="cell" data-l="차트와 이어지지 않은 홈페이지">방문 수와 문의 수까지만 봅니다.</span><span class="us" role="cell" data-l="1stCRM 연동 홈페이지">문의가 예약으로 이어졌는지 봅니다.</span></div>
     </div></div>
     <p class="small">차트 연동은 연동·글로벌 등급 홈페이지(1,000만·1,500만 원)로 제작하시면 이용하실 수 있습니다.</p>
-    <div class="icta"><p>우리 병원 차트와 어떻게 이어지는지 상담에서 보여 드립니다.</p><a class="btn primary" href="#start">상담 신청하기</a></div>
   </div>
 </section>
 
@@ -609,16 +813,13 @@ footer .logo{margin-right:0}
         <div class="home-r">
           <span class="lab">제작비에 들어 있는 것</span>
           <ul class="ticks">
-            <li>이미지 속 글자를 검색 엔진이 읽을 수 있는 텍스트로</li>
             <li>시술 페이지와 관리자 화면</li>
-            <li>전후사진은 로그인한 분께만 공개, 민감한 부위는 가림</li>
-            <li>문의는 웹 문의함에 모이고 알림톡으로 알림</li>
-            <li>앤서미(상담봇) 설치(설치비 없음)</li>
-            <li>홈페이지 진단 100점 기준으로 납품</li>
+            <li>예약 접수 시 1stCRM으로 바로 연동</li>
+            <li>앤서미(상담봇) 무료 설치</li>
           </ul>
         </div>
       </div>
-      <div class="ph ph-home" aria-hidden="true"><b>IMG</b><span>완성된 홈페이지 화면(PC·모바일)</span></div>
+      <img class="shot shot-home" src="img/design-edit.gif" alt="1stSTUDIO 디자인 편집 화면. 왼쪽 입력칸에 「코성형 메뉴 이름을 코 수술로 바꿔줘」라고 적자 오른쪽 홈페이지 미리보기의 메뉴 이름이 바로 바뀌는 모습" width="960" height="600" loading="lazy" decoding="async">
     </div>
     <div class="tiers-wrap">
       <div class="tiers-h"><h3>등급별 제작비</h3><p>제작비는 한 번 냅니다. 일시불 또는 1·2·3년 분납 · VAT 별도</p></div>
@@ -658,6 +859,7 @@ footer .logo{margin-right:0}
         </article>
       </div>
       <div class="addon"><p><b>선택 추가 · 홈페이지 AI 영상</b> 첫 화면이나 시술 소개에 넣는 30초 영상을 AI로 만들어 드립니다. 원하시는 등급에 더하실 수 있습니다.</p><span class="won">30초 50만 원 <small>(1회)</small></span></div>
+      <div class="addon"><p><b>선택 추가 · 다국어</b> AI 번역 후 원어민이 검수한 외국어 페이지를 더해 드립니다. 원하시는 등급에 언어를 하나씩 더하실 수 있습니다.</p><span class="won">언어당 150만 원 <small>(1회)</small></span></div>
     </div>
     <div class="home-foot">
       <div class="upkeep" role="group" aria-labelledby="upkeep-h">
@@ -688,7 +890,6 @@ footer .logo{margin-right:0}
         <p class="lim-n">영업일은 평일 오전 10시~오후 6시(공휴일 제외)입니다. 세부 조건은 계약서를 따릅니다.</p>
       </details>
     </div>
-    <div class="icta"><p>우리 병원에 맞는 등급과 제작비를 안내해 드립니다.</p><a class="btn primary" href="#start">상담 신청하기</a></div>
   </div>
 </section>
 
@@ -701,7 +902,7 @@ footer .logo{margin-right:0}
     <div class="sec-head"><span class="k">AI 서비스 세 가지</span><h2 id="svc-h">문의를 받고, 재방문을 안내하고, 병원을 알립니다</h2><p>앤서미(상담봇), 문자 자동화, 콘텐츠 자동 생성·SNS 관리. 필요한 서비스만 골라 쓰실 수 있습니다.</p></div>
     <div class="prods">
       <article class="prod" data-p="chat" aria-labelledby="prod-chat">
-        <div class="ph" aria-hidden="true"><b>IMG</b><span>앤서미(상담봇) 대화 화면</span></div>
+        <img class="shot" src="img/answerme-inbox.webp" alt="앤서미(상담봇) 상담함 화면. AI가 홈페이지 방문자의 상담 예약 요청을 받고, 오른쪽에서 예약 승인·다른 시간 제안을 고르는 모습" width="1296" height="810" loading="lazy" decoding="async">
         <div class="prod-h">
           <span class="prod-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.7A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12.2 11.5h.01M15.9 11.5h.01"/></svg></span>
           <div class="prod-n"><h3 id="prod-chat">앤서미(상담봇)</h3><span class="where">홈페이지에서</span></div>
@@ -737,7 +938,7 @@ footer .logo{margin-right:0}
         <p class="from"><span class="fl">AI Curation 월 요금</span><b>4만 원</b><span class="ft">요금제와 관계없이 같은 금액</span></p>
       </article>
       <article class="prod" data-p="content" aria-labelledby="prod-content">
-        <div class="ph" aria-hidden="true"><b>IMG</b><span>글 작성·예약 업로드 화면</span></div>
+        <img class="shot" src="img/content-instagram.webp" alt="콘텐츠 관리 화면. AI가 만든 인스타그램 게시물이 확인 기다림·발행됨 상태와 올릴 날짜와 함께 정리된 모습" width="1404" height="878" loading="lazy" decoding="async">
         <div class="prod-h">
           <span class="prod-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
           <div class="prod-n"><h3 id="prod-content">콘텐츠 자동 생성·SNS 관리</h3><span class="where">블로그·인스타그램에서</span></div>
@@ -766,7 +967,6 @@ footer .logo{margin-right:0}
         <li>스팸·자동 프로그램 대화, 시스템 오류로 다시 만든 답, 실장님이 직접 답한 대화는 한도에 세지 않습니다.</li>
       </ul>
     </details>
-    <div class="icta"><p>필요한 서비스만 골라 시작하실 수 있습니다.</p><a class="btn primary" href="#start">상담 신청하기</a></div>
   </div>
 </section>
 
@@ -787,8 +987,8 @@ footer .logo{margin-right:0}
       <li><span class="m1-n">두 번째 달부터</span><p>첫 달 사용량을 보고 서비스마다 <b>요금제를 고르십니다.</b> 고르지 않으시면 스타트로 이어집니다.</p></li>
     </ol>
     <div class="plans">
-      <article class="plan" data-t="0">
-        <div class="top"><h3>스타트</h3></div>
+      <article class="plan pick" data-t="0">
+        <div class="top"><h3>스타트</h3><span class="tag">추천</span></div>
         <p class="when now">첫 달은 모두 이 요금</p>
         <p class="who">밤·주말 문의를 놓치고 있는 병원</p>
         <ul class="rc">
@@ -800,10 +1000,10 @@ footer .logo{margin-right:0}
           <p class="was"><span>따로 쓰면</span> <s>12만 원</s> <em>2만 원 할인</em></p>
           <p class="price"><b>10만</b><span>원 / 월</span></p>
         </div>
-        <a class="btn card-cta" href="#start">스타트로 상담 신청</a>
+        <a class="btn card-cta primary" href="#start">스타트로 상담 신청</a>
       </article>
-      <article class="plan pick" data-t="1">
-        <div class="top"><h3>그로스</h3><span class="tag">추천</span></div>
+      <article class="plan" data-t="1">
+        <div class="top"><h3>그로스</h3></div>
         <p class="when">두 번째 달부터 선택</p>
         <p class="who">광고를 하면서 재방문까지 챙기고 싶은 병원</p>
         <ul class="rc">
@@ -815,7 +1015,7 @@ footer .logo{margin-right:0}
           <p class="was"><span>따로 쓰면</span> <s>20만 원</s> <em>4만 원 할인</em></p>
           <p class="price"><b>16만</b><span>원 / 월</span></p>
         </div>
-        <a class="btn card-cta primary" href="#start">그로스로 상담 신청</a>
+        <a class="btn card-cta" href="#start">그로스로 상담 신청</a>
       </article>
       <article class="plan" data-t="2">
         <div class="top"><h3>프로</h3></div>
@@ -837,7 +1037,6 @@ footer .logo{margin-right:0}
       <p class="pnote">문자 자동화의 AI Curation은 시술 주기·장기 미방문·이벤트 안내처럼 재방문을 권할 환자와 문구를 AI가 골라 드리는 기능으로, 요금제와 관계없이 월 4만 원입니다. 1stCRM 차트를 쓰는 병원에서 이용하실 수 있습니다. 서비스마다 다른 요금제를 고르셔도 되며, 금액은 상담 때 안내해 드립니다. 홈페이지 제작비는 월 요금과 별도이고, 연동 홈페이지에서도 앤서미(상담봇)은 요금제에 가입하셔야 작동합니다.</p>
       <ul class="chips"><li>한도에 닿아도 추가 요금 없음</li><li>요금제는 두 번째 달부터 선택</li><li>약정 없음</li><li>VAT 별도</li></ul>
     </div>
-    <div class="icta"><p>첫 달은 스타트 요금으로 써 보고 결정하실 수 있습니다.</p><a class="btn primary" href="#start">상담 신청하기</a></div>
   </div>
 </section>
 
@@ -845,12 +1044,11 @@ footer .logo{margin-right:0}
   <div class="wrap">
     <div class="sec-head"><span class="k">시작하기</span><h2 id="how-h">상담부터 시작까지 이렇게 진행합니다</h2><p>홈페이지 제작도, AI 서비스도 같은 순서로 진행합니다.</p></div>
     <ol class="steps">
-      <li><b>가입과 상담 예약</b><p>병원 정보와 강조할 시술을 넣고 시안을 고른 뒤 상담을 예약하십니다. 1stCRM 고객은 계정으로 시작해 병원 정보를 가져옵니다. 상담 때 맞는 등급과 서비스를 제안하고, 원하시면 병원 글 한 건을 먼저 무료로 드립니다. 차트 기록은 동의를 받은 뒤에만 봅니다.</p></li>
+      <li><b>가입과 상담 예약</b><p>병원 정보를 넣고 시안을 고른 뒤 상담을 예약하십니다. 1stCRM 고객은 병원 정보를 그대로 가져오고, 차트 기록은 동의 후에만 봅니다.</p></li>
       <li><b>금액 확인과 계약</b><p>금액을 확인하신 뒤 계약합니다. 제작비는 일시불이나 분납, 월 요금제는 약정이 없습니다.</p></li>
       <li><b>제작·설정 후 확인</b><p>병원 자료로 홈페이지를 만들고 앤서미(상담봇)·콘텐츠·문자를 설정합니다. 확인하신 뒤에 시작합니다.</p></li>
       <li><b>AI 서비스 첫 달 써 보고 결정</b><p>첫 달은 모두 스타트 요금으로 사용량 제한 없이 쓰십니다. 사용량을 보고 두 번째 달부터 요금제를 고르시면 됩니다.</p></li>
     </ol>
-    <div class="icta"><p>상담 신청부터 시작하시면 됩니다.</p><a class="btn primary" href="#start">상담 신청하기</a></div>
   </div>
 </section>
 
@@ -939,7 +1137,17 @@ footer .logo{margin-right:0}
   </div>
 </dialog>
 
-<div class="stick"><a class="btn primary" href="#start">상담 신청하기</a></div>
+<div class="stick hide"><a class="btn primary" href="#start">상담 신청하기</a></div>
+<script>
+/* 하단 고정 상담 버튼: 첫 화면이나 마지막 상담 안내가 보이면 숨김 */
+(function(){
+  var st=document.querySelector('.stick'),hero=document.querySelector('.hero'),end=document.getElementById('start');
+  if(!st||!hero||!end||!('IntersectionObserver' in window)){if(st)st.classList.remove('hide');return}
+  var seen={};
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){seen[e.target===hero?'h':'e']=e.isIntersecting});st.classList.toggle('hide',!!(seen.h||seen.e))});
+  io.observe(hero);io.observe(end);
+})();
+</script>
 
 <script>
 /* 분납 계산: 가격·선납금은 만 원 단위, 선납금 0원부터. 월 유지보수 50,000원. 덧붙는 금액 = (분납 원금 − 제작비의 30%) × 기간별 요율(1년 0%, 2년 15%, 3년 25%). */

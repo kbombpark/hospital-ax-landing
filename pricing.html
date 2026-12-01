@@ -5,6 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>1stCRM 요금 안내</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap">
 <style>
 /* Layout: 서비스 랜딩의 요금제 페이지. 상단 메뉴+첫 문구(옅은 파랑 띠) → 요금제 카드 3장 → 한눈에 비교 → AI 상품 카드 3장(랜딩과 같은 색·아이콘·사양) → 운영 방식 → 홈페이지 제작(등급별 제작비 카드 → 모든 등급 공통 유지보수 → 안내 → 수정·그 밖의 비용) → 자주 묻는 질문 → 상담 안내 띠(남색). 1stCRM 세미나 랜딩과 같은 색·서체 */
@@ -403,6 +404,109 @@ td small{display:block;font-size:13px;font-weight:500;color:var(--muted)}
 .spec2 li{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;color:var(--body)}
 .spec2 li b{color:var(--ink);font-weight:700;text-align:right}
 .spec2 li.no b{color:var(--faint);font-weight:500}
+
+/* ===== 디자인 리프레시 (레퍼런스: 애프터닥·닥터팔레트) =====
+   이 블록만 지우면 이전 디자인으로 돌아갑니다. 문구·스크립트·id는 그대로입니다. */
+:root{
+  --paper:#F5F7FB; --tint:#EEF4FF; --line:#E8ECF3; --line2:#D5DCE7;
+  --blue:#3D7BFF; --blue-d:#2462F0; --blue-t:#1F5BE0; --fill:#2E6BFF; --fill-h:#1F58E6;
+  --soft:#ECF4FE; --plat-b:#DFEBFD; --lav:#EDF3FF; --on-grad:#FFFFFF; --on-grad-m:rgba(255,255,255,.84);
+  --grad:linear-gradient(135deg,#3D7BFF 0%,#1F58E6 100%);
+  --hero-bg:radial-gradient(55% 65% at 12% 8%,#DCE7FF 0%,transparent 70%),radial-gradient(50% 60% at 92% 18%,#ECE5FF 0%,transparent 70%),linear-gradient(180deg,#F8FAFF 0%,#FFFFFF 100%);
+  --shadow:0 2px 6px rgba(30,60,140,.05),0 20px 44px rgba(30,60,140,.10);
+  --shadow-s:0 1px 2px rgba(30,60,140,.04),0 8px 22px rgba(30,60,140,.06);
+  --glow:0 8px 20px rgba(46,107,255,.28);
+  --r:12px; --rl:20px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --soft:#121826; --plat-b:#132238; --lav:#131C30; --on-grad:#FFFFFF; --on-grad-m:rgba(255,255,255,.84);
+  --grad:linear-gradient(135deg,#4C86FF 0%,#2B5FE6 100%);
+  --hero-bg:radial-gradient(55% 65% at 12% 8%,#16264A 0%,transparent 70%),radial-gradient(50% 60% at 92% 18%,#231A44 0%,transparent 70%),linear-gradient(180deg,#0E1116 0%,#0E1116 100%);
+  --shadow-s:0 1px 2px rgba(0,0,0,.3),0 8px 22px rgba(0,0,0,.3); --glow:0 8px 20px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{
+  --soft:#121826; --plat-b:#132238; --lav:#131C30; --on-grad:#FFFFFF; --on-grad-m:rgba(255,255,255,.84);
+  --grad:linear-gradient(135deg,#4C86FF 0%,#2B5FE6 100%);
+  --hero-bg:radial-gradient(55% 65% at 12% 8%,#16264A 0%,transparent 70%),radial-gradient(50% 60% at 92% 18%,#231A44 0%,transparent 70%),linear-gradient(180deg,#0E1116 0%,#0E1116 100%);
+  --shadow-s:0 1px 2px rgba(0,0,0,.3),0 8px 22px rgba(0,0,0,.3); --glow:0 8px 20px rgba(0,0,0,.35)}
+body{background:var(--surface)}
+
+/* 버튼 */
+.btn{border-radius:12px;transition:background-color .15s,border-color .15s,color .15s,transform .15s,box-shadow .15s}
+.btn.primary{box-shadow:var(--glow)}
+.btn.primary:hover{transform:translateY(-1px)}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.btn.primary:hover{transform:none}}
+
+/* 첫 화면 */
+.hero{background:var(--hero-bg)}
+.hero-in{padding-block:56px 88px;gap:20px}
+.eyebrow{font-size:14px;color:var(--blue-t);background:color-mix(in srgb,var(--surface) 75%,transparent);border:1px solid var(--line);border-radius:999px;padding:6px 16px}
+.hero h1{font-size:54px;line-height:1.2;letter-spacing:-.04em}
+.two-c{border:1px solid var(--line);border-radius:var(--rl);box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
+.two-c:hover{border-color:var(--blue);transform:translateY(-2px)}
+.two-n{border-radius:12px;background:var(--grad);color:var(--on-grad)}
+@media (prefers-reduced-motion:reduce){.two-c{transition:none}.two-c:hover{transform:none}}
+
+/* 섹션 공통 */
+main.wrap{gap:120px;padding-top:24px}
+.sec-head{gap:14px}
+.sec-head h2{font-size:40px;line-height:1.3;letter-spacing:-.035em}
+.sec-head .k{align-self:flex-start;font-size:14px;background:var(--tint);border-radius:999px;padding:5px 14px;line-height:1.5}
+.sec-head.c .k{align-self:center}
+
+/* 카드 */
+.plan{border-radius:var(--rl);box-shadow:var(--shadow-s)}
+.plan.pick,.tier.pick{box-shadow:0 0 0 5px var(--tint),var(--shadow)}
+.tw{border-radius:var(--rl);box-shadow:var(--shadow-s)}
+.svc article{border-top:1px solid var(--line);border-radius:var(--rl);box-shadow:var(--shadow-s)}
+.prod-ic{border-radius:14px}
+.from{border-radius:0 0 19px 19px}
+.tiers-h{border-bottom:1px solid var(--line)}
+.tier{border-radius:var(--rl);box-shadow:var(--shadow-s)}
+.upkeep{border:0;border-radius:var(--rl);background:linear-gradient(120deg,var(--tint),var(--lav))}
+.limits{border-radius:16px}
+details.more{border-radius:var(--rl);box-shadow:var(--shadow-s)}
+.flow li{border-radius:16px;background:var(--soft)}
+.flow li::before{width:34px;height:34px;border-radius:10px;background:var(--grad);color:var(--on-grad)}
+.how div{border-radius:16px;box-shadow:var(--shadow-s)}
+.easy li::before{background:var(--grad)}
+.easy li::after{border-color:var(--on-grad)}
+.plat{border-radius:28px;padding:20px}
+.plat{background:linear-gradient(90deg,var(--plat-b),var(--ok-t))}
+@media (max-width:960px){.plat{background:linear-gradient(180deg,var(--plat-b),var(--ok-t))}}
+.plat-c{border:1px solid var(--line);border-radius:var(--rl);box-shadow:var(--shadow-s)}
+.ph{border-radius:14px}
+dialog.pay{border-radius:var(--rl)}
+
+/* 자주 묻는 질문 */
+.faq{border-top:0;gap:10px}
+.faq details{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding-inline:22px}
+.faq summary{padding:20px 0}
+.faq details p{padding:0 0 22px}
+
+/* 상담 안내 */
+.cta{background:var(--grad);border-radius:28px;padding:64px 56px;box-shadow:var(--glow)}
+.cta h2{color:var(--on-grad);font-size:32px}
+.cta p{color:var(--on-grad-m)}
+.cta .btn.primary{background:#FFFFFF;border-color:#FFFFFF;color:#2E6BFF;box-shadow:none}
+.cta .btn.primary:hover{background:#F1F5FF;border-color:#F1F5FF;color:#1F58E6}
+
+@media (max-width:640px){
+  .hero h1{font-size:32px}
+  .hero-in{padding-block:24px 56px}
+  .sec-head h2{font-size:27px}
+  main.wrap{gap:80px}
+  .cta{padding:36px 24px;border-radius:22px}
+  .cta h2{font-size:24px}
+  .faq details{padding-inline:16px}
+}
+/* 실제 화면 캡처 (IMG 자리 대신) */
+.shot{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:left top;border-radius:14px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow-s)}
+.plat-c .shot{aspect-ratio:16/9}
+/* 두 플랫폼 카드 제목: 크게 + 포인트 색 그라데이션 */
+.plat-h{gap:10px}
+.plat-h h3{font-size:36px;line-height:1.15;letter-spacing:-.04em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;align-self:flex-start}
+.plat-c[data-pf="crm"] .plat-h h3{background-image:linear-gradient(135deg,var(--ok) 0%,color-mix(in srgb,var(--ok) 55%,#14B8A6) 100%)}
+@media (max-width:640px){.plat-h h3{font-size:30px}}
 </style>
 
 <div class="hero">
@@ -460,8 +564,8 @@ td small{display:block;font-size:13px;font-weight:500;color:var(--muted)}
     <li><span class="m1-n">두 번째 달부터</span><p>첫 달 사용량을 보고 서비스마다 <b>요금제를 고르십니다.</b> 고르지 않으시면 스타트로 이어집니다.</p></li>
   </ol>
   <div class="plans">
-    <article class="plan" data-t="0">
-      <div class="top"><h3>스타트</h3></div>
+    <article class="plan pick" data-t="0">
+      <div class="top"><h3>스타트</h3><span class="tag">추천</span></div>
       <p class="when now">첫 달은 모두 이 요금</p>
       <div class="who"><b>밤·주말 문의를 놓치고 있는 병원</b></div>
       <ul class="rc">
@@ -473,11 +577,11 @@ td small{display:block;font-size:13px;font-weight:500;color:var(--muted)}
         <p class="was"><span>따로 쓰면</span> <s>12만 원</s> <em>2만 원 할인</em></p>
         <div class="price"><span class="won">10만</span><span class="unit">원 / 월</span></div>
       </div>
-      <a class="btn" href="#start">상담 신청</a>
+      <a class="btn primary" href="#start">상담 신청</a>
     </article>
 
-    <article class="plan pick" data-t="1">
-      <div class="top"><h3>그로스</h3><span class="tag">추천</span></div>
+    <article class="plan" data-t="1">
+      <div class="top"><h3>그로스</h3></div>
       <p class="when">두 번째 달부터 선택</p>
       <div class="who"><b>광고를 하면서 재방문까지 챙기고 싶은 병원</b></div>
       <ul class="rc">
@@ -489,7 +593,7 @@ td small{display:block;font-size:13px;font-weight:500;color:var(--muted)}
         <p class="was"><span>따로 쓰면</span> <s>20만 원</s> <em>4만 원 할인</em></p>
         <div class="price"><span class="won">16만</span><span class="unit">원 / 월</span></div>
       </div>
-      <a class="btn primary" href="#start">상담 신청</a>
+      <a class="btn" href="#start">상담 신청</a>
     </article>
 
     <article class="plan" data-t="2">
@@ -522,15 +626,15 @@ td small{display:block;font-size:13px;font-weight:500;color:var(--muted)}
   <summary id="compare-h">서비스별 요금과 한도를 표로 보기<span>기능은 모든 요금제가 같고, 한 달에 쓸 수 있는 양만 다릅니다</span></summary>
   <div class="more-b">
   <div class="tw"><table>
-    <thead><tr><th style="min-width:200px"></th><th>스타트</th><th class="pick">그로스</th><th>프로</th></tr></thead>
+    <thead><tr><th style="min-width:200px"></th><th class="pick">스타트</th><th>그로스</th><th>프로</th></tr></thead>
     <tbody>
-      <tr><th>앤서미(상담봇)</th><td class="n"><b>5만 원</b><small>대화 월 1,000건</small></td><td class="n pick"><b>10만 원</b><small>대화 월 1,500건</small></td><td class="n"><b>15만 원</b><small>대화 월 2,000건</small></td></tr>
-      <tr><th>문자 자동화 (AI Curation)</th><td class="n"><b>4만 원</b><small>요금제와 관계없이 같음</small></td><td class="n pick"><b>4만 원</b><small>요금제와 관계없이 같음</small></td><td class="n"><b>4만 원</b><small>요금제와 관계없이 같음</small></td></tr>
-      <tr><th>콘텐츠 자동 생성·SNS 관리</th><td class="n"><b>3만 원</b><small>글 월 10건</small></td><td class="n pick"><b>6만 원</b><small>글 월 20건</small></td><td class="n"><b>9만 원</b><small>글 월 40건</small></td></tr>
-      <tr><th>두 가지를 함께 쓰면</th><td class="n">1만 원 할인</td><td class="n pick">2만 원 할인</td><td class="n">3만 원 할인</td></tr>
-      <tr><th>세 가지를 모두 쓰면</th><td class="n big">10만 원<small>2만 원 할인</small></td><td class="n big pick">16만 원<small>4만 원 할인</small></td><td class="n big">22만 원<small>6만 원 할인</small></td></tr>
-      <tr><th>지금 쓰시던 1stCRM 문자 기능</th><td class="yes">무료(발송비 별도)</td><td class="yes pick">무료(발송비 별도)</td><td class="yes">무료(발송비 별도)</td></tr>
-      <tr><th>한도에 닿으면</th><td>추가 요금 없음</td><td class="pick">추가 요금 없음</td><td>추가 요금 없음</td></tr>
+      <tr><th>앤서미(상담봇)</th><td class="n pick"><b>5만 원</b><small>대화 월 1,000건</small></td><td class="n"><b>10만 원</b><small>대화 월 1,500건</small></td><td class="n"><b>15만 원</b><small>대화 월 2,000건</small></td></tr>
+      <tr><th>문자 자동화 (AI Curation)</th><td class="n pick"><b>4만 원</b><small>요금제와 관계없이 같음</small></td><td class="n"><b>4만 원</b><small>요금제와 관계없이 같음</small></td><td class="n"><b>4만 원</b><small>요금제와 관계없이 같음</small></td></tr>
+      <tr><th>콘텐츠 자동 생성·SNS 관리</th><td class="n pick"><b>3만 원</b><small>글 월 10건</small></td><td class="n"><b>6만 원</b><small>글 월 20건</small></td><td class="n"><b>9만 원</b><small>글 월 40건</small></td></tr>
+      <tr><th>두 가지를 함께 쓰면</th><td class="n pick">1만 원 할인</td><td class="n">2만 원 할인</td><td class="n">3만 원 할인</td></tr>
+      <tr><th>세 가지를 모두 쓰면</th><td class="n big pick">10만 원<small>2만 원 할인</small></td><td class="n big">16만 원<small>4만 원 할인</small></td><td class="n big">22만 원<small>6만 원 할인</small></td></tr>
+      <tr><th>지금 쓰시던 1stCRM 문자 기능</th><td class="yes pick">무료(발송비 별도)</td><td class="yes">무료(발송비 별도)</td><td class="yes">무료(발송비 별도)</td></tr>
+      <tr><th>한도에 닿으면</th><td class="pick">추가 요금 없음</td><td>추가 요금 없음</td><td>추가 요금 없음</td></tr>
     </tbody>
   </table></div>
   </div>
@@ -684,7 +788,7 @@ td small{display:block;font-size:13px;font-weight:500;color:var(--muted)}
   <div class="sec-head c"><span class="k">서비스가 하는 일</span><h2 id="svc-h">세 가지 AI 서비스</h2><p>필요한 것만 골라 쓰시면 됩니다.</p></div>
   <div class="svc">
     <article data-p="chat" aria-labelledby="prod-chat">
-      <div class="ph" aria-hidden="true"><b>IMG</b><span>앤서미(상담봇) 대화 화면</span></div>
+      <img class="shot" src="img/answerme-inbox.webp" alt="앤서미(상담봇) 상담함 화면. AI가 홈페이지 방문자의 상담 예약 요청을 받고, 오른쪽에서 예약 승인·다른 시간 제안을 고르는 모습" width="1296" height="810" loading="lazy" decoding="async">
       <div class="prod-h">
         <span class="prod-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.7A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12.2 11.5h.01M15.9 11.5h.01"/></svg></span>
         <div class="prod-n"><h3 id="prod-chat">앤서미(상담봇)</h3><span class="where">홈페이지에서</span></div>
@@ -737,7 +841,7 @@ td small{display:block;font-size:13px;font-weight:500;color:var(--muted)}
       <p class="from"><span class="fl">AI Curation 월 요금</span><b>4만 원</b><span class="ft">요금제와 관계없이 같은 금액</span></p>
     </article>
     <article data-p="content" aria-labelledby="prod-content">
-      <div class="ph" aria-hidden="true"><b>IMG</b><span>글 작성·예약 업로드 화면</span></div>
+      <img class="shot" src="img/content-instagram.webp" alt="콘텐츠 관리 화면. AI가 만든 인스타그램 게시물이 확인 기다림·발행됨 상태와 올릴 날짜와 함께 정리된 모습" width="1404" height="878" loading="lazy" decoding="async">
       <div class="prod-h">
         <span class="prod-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
         <div class="prod-n"><h3 id="prod-content">콘텐츠 자동 생성·SNS 관리</h3><span class="where">블로그·인스타그램에서</span></div>
@@ -785,7 +889,6 @@ td small{display:block;font-size:13px;font-weight:500;color:var(--muted)}
     <p class="more-p">홈페이지·앤서미(상담봇)·콘텐츠는 1stSTUDIO, 재방문 안내 문자는 병원이 쓰는 차트 1stCRM에서 관리합니다. 둘은 차트 연동으로 이어져, 옮겨 적지 않아도 정보가 오갑니다.</p>
     <div class="plat">
       <article class="plat-c" data-pf="studio" aria-labelledby="plat-studio">
-        <div class="ph" aria-hidden="true"><b>IMG</b><span>1stSTUDIO 대표 화면(홈페이지 편집·앤서미(상담봇))</span></div>
         <div class="plat-h"><h3 id="plat-studio">1stSTUDIO</h3><span>만들고, 알리고, 문의를 받는 곳</span></div>
         <ul>
           <li><b>홈페이지 생성·관리</b><span>홈페이지를 만들고, 만든 뒤에는 AI 편집기로 문구·사진·가격을 직접 고칩니다.</span></li>
@@ -800,7 +903,6 @@ td small{display:block;font-size:13px;font-weight:500;color:var(--muted)}
         <small class="pl-n">연동 등급 홈페이지</small>
       </div>
       <article class="plat-c" data-pf="crm" aria-labelledby="plat-crm">
-        <div class="ph" aria-hidden="true"><b>IMG</b><span>1stCRM 대표 화면(차트·문자 승인)</span></div>
         <div class="plat-h"><h3 id="plat-crm">1stCRM</h3><span>병원이 쓰는 차트</span></div>
         <ul>
           <li><b>1stCRM 기본 기능 포함</b><span>지금 쓰시는 1stCRM의 기본 기능이 그대로 들어 있습니다.</span><span class="pb-chips"><i>예약 관리</i><i>고객 차트</i><i>상담 기록</i><i>문자 발송</i></span></li>
