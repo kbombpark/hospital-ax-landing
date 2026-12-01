@@ -7,6 +7,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/toss/tossface@1.6.1/dist/tossface.css">
 <style>
 /* Layout: 서비스 랜딩의 요금제 페이지. 상단 메뉴+첫 문구(옅은 파랑 띠) → 요금제 카드 3장 → 한눈에 비교 → AI 상품 카드 3장(랜딩과 같은 색·아이콘·사양) → 운영 방식 → 홈페이지 제작(등급별 제작비 카드 → 모든 등급 공통 유지보수 → 안내 → 수정·그 밖의 비용) → 자주 묻는 질문 → 상담 안내 띠(남색). 1stCRM 세미나 랜딩과 같은 색·서체 */
 :root{
@@ -458,7 +459,8 @@ main.wrap{gap:120px;padding-top:24px}
 .plan.pick,.tier.pick{box-shadow:0 0 0 5px var(--tint),var(--shadow)}
 .tw{border-radius:var(--rl);box-shadow:var(--shadow-s)}
 .svc article{border-top:1px solid var(--line);border-radius:var(--rl);box-shadow:var(--shadow-s)}
-.prod-ic{border-radius:14px}
+.prod-ic{border-radius:0;background:none;width:auto;height:auto;font-family:Tossface,sans-serif;font-size:44px;line-height:1}
+.prod > * + .prod-h{margin-top:14px}
 .from{border-radius:0 0 19px 19px}
 .tiers-h{border-bottom:1px solid var(--line)}
 .tier{border-radius:var(--rl);box-shadow:var(--shadow-s)}
@@ -790,7 +792,7 @@ dialog.pay{border-radius:var(--rl)}
     <article data-p="chat" aria-labelledby="prod-chat">
       <img class="shot" src="img/answerme-inbox.webp" alt="앤서미(상담봇) 상담함 화면. AI가 홈페이지 방문자의 상담 예약 요청을 받고, 오른쪽에서 예약 승인·다른 시간 제안을 고르는 모습" width="1296" height="810" loading="lazy" decoding="async">
       <div class="prod-h">
-        <span class="prod-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.7A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12.2 11.5h.01M15.9 11.5h.01"/></svg></span>
+        <span class="prod-ic" aria-hidden="true">💬</span>
         <div class="prod-n"><h3 id="prod-chat">앤서미(상담봇)</h3><span class="where">홈페이지에서</span></div>
       </div>
       <p class="hook">어젯밤 문의, 누가 받았나요?</p>
@@ -814,9 +816,9 @@ dialog.pay{border-radius:var(--rl)}
       <p class="from"><span class="fl">월 요금</span><b>5만 원<small>부터</small></b><span class="ft">스타트 5만 · 그로스 10만 · 프로 15만 원</span></p>
     </article>
     <article data-p="sms" aria-labelledby="prod-sms">
-      <div class="ph" aria-hidden="true"><b>IMG</b><span>문자 제안·승인 화면</span></div>
+      <img class="shot" src="img/sms-journey.jpg" alt="1stCRM 문자 여정 화면. 보톡스를 마지막으로 받은 분인지에 따라 Yes 13명·No 20명으로 나뉘고, 각각 다른 광고 문자가 준비된 모습" width="960" height="540" loading="lazy" decoding="async">
       <div class="prod-h">
-        <span class="prod-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect><path d="M9.5 8h5M9.5 11.5h3.5M11 18h2"/></svg></span>
+        <span class="prod-ic" aria-hidden="true">📩</span>
         <div class="prod-n"><h3 id="prod-sms">문자 자동화</h3><span class="where">1stCRM 차트에서</span></div>
       </div>
       <p class="hook">넉 달 전 환자, 기억하시나요?</p>
@@ -843,7 +845,7 @@ dialog.pay{border-radius:var(--rl)}
     <article data-p="content" aria-labelledby="prod-content">
       <img class="shot" src="img/content-instagram.webp" alt="콘텐츠 관리 화면. AI가 만든 인스타그램 게시물이 확인 기다림·발행됨 상태와 올릴 날짜와 함께 정리된 모습" width="1404" height="878" loading="lazy" decoding="async">
       <div class="prod-h">
-        <span class="prod-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+        <span class="prod-ic" aria-hidden="true">✍️</span>
         <div class="prod-n"><h3 id="prod-content">콘텐츠 자동 생성·SNS 관리</h3><span class="where">블로그·인스타그램에서</span></div>
       </div>
       <p class="hook">지난주 블로그, 올리셨나요?</p>

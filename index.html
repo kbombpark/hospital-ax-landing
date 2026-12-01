@@ -551,6 +551,7 @@ body{background:var(--surface)}
 .icta{border-radius:var(--rl);padding:24px 28px;background:linear-gradient(90deg,var(--tint),var(--lav))}
 
 /* 두 플랫폼 */
+.ticks li::after{left:6.5px;top:calc(.36em + 3.5px);width:3.5px;height:7px;border-width:0 1.8px 1.8px 0}
 .plat{border-radius:28px;padding:20px}
 .plat{background:linear-gradient(90deg,var(--plat-b),var(--ok-t))}
 @media (max-width:960px){.plat{background:linear-gradient(180deg,var(--plat-b),var(--ok-t))}}
@@ -561,8 +562,9 @@ body{background:var(--surface)}
 .band{--navy-2:var(--surface);--navy-line:var(--line);--on-navy:var(--ink);--on-navy-m:var(--muted);--on-navy-a:var(--blue-t);background:linear-gradient(180deg,var(--soft) 0%,var(--lav) 100%)}
 .band .k{color:var(--blue-t)}
 .vs{background:var(--surface);border-radius:var(--rl);box-shadow:var(--shadow-s)}
-.vs-head > *{background:var(--soft)}
-.band .vs-row:not(.vs-head) .us{background:var(--tint)}
+.vs-head > *{background:var(--plat-b);color:var(--body)}
+.band .vs-row:not(.vs-head) .us{background:#16275A;color:#FFFFFF;border-top-color:rgba(255,255,255,.12)}
+.band .vs-row .us[data-l]::before{color:#A9C1FF}
 .why li{border-radius:16px;box-shadow:var(--shadow-s)}
 .band .ph{background:var(--tint);border-color:color-mix(in srgb,var(--blue-t) 40%,transparent);color:var(--blue-t)}
 .band .icta{background:var(--surface);box-shadow:var(--shadow-s)}
@@ -577,7 +579,8 @@ dialog.pay{border-radius:var(--rl)}
 
 /* AI 상품 카드 */
 .prod{border-top:1px solid var(--line);border-radius:var(--rl);box-shadow:var(--shadow-s)}
-.prod-ic{border-radius:14px}
+.prod-ic{border-radius:0;background:none;width:auto;height:auto;font-family:Tossface,sans-serif;font-size:44px;line-height:1}
+.prod > * + .prod-h{margin-top:14px}
 .from{border-radius:0 0 19px 19px}
 
 /* 요금제 */
@@ -662,6 +665,7 @@ dialog.pay{border-radius:var(--rl)}
 /* 실제 화면 캡처 (IMG 자리 대신) */
 .shot{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:left top;border-radius:14px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow-s)}
 .plat-c .shot{aspect-ratio:16/9}
+.shot-wide{aspect-ratio:12/7;object-fit:contain;background:#22262C;border-color:#22262C}
 /* 두 플랫폼 카드 제목: 크게 + 포인트 색 그라데이션 */
 .plat-h{gap:10px}
 .plat-h h3{font-size:36px;line-height:1.15;letter-spacing:-.04em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;align-self:flex-start}
@@ -786,7 +790,7 @@ dialog.pay{border-radius:var(--rl)}
 <section class="band" id="emr" aria-labelledby="emr-h">
   <div class="wrap">
     <div class="sec-head"><span class="k">왜 1stCRM인가</span><h2 id="emr-h">홈페이지를 1stCRM에서 만들어야 하는 이유</h2><p>병원 차트와 홈페이지를 이으려면 보통 따로 개발을 맡겨야 합니다. 저희는 1stCRM 차트와 함께 만들어 별도 개발 없이 바로 연결합니다.</p></div>
-    <div class="ph ph-wide" aria-hidden="true"><b>IMG</b><span>예시 화면: 홈페이지 문의가 1stCRM 차트에 등록되는 모습</span></div>
+    <img class="shot shot-wide" src="img/chat-to-crm.gif" alt="왼쪽 환자 휴대폰에서 퍼스트성형외과 홈페이지 상담봇에 질문하자 AI가 답하고, 오른쪽 1stSTUDIO 상담함에서 상담실장이 이어받아 답한 뒤, 환자가 채팅 안에서 예약을 마치면 1stCRM 예약으로 들어가는 모습" width="1080" height="630" loading="lazy" decoding="async">
     <ul class="why">
       <li><b>차트와 바로 이어집니다</b><span>다른 업체에 연동 개발을 따로 맡기지 않아도 됩니다.</span></li>
       <li><b>홈페이지에서 끝나지 않습니다</b><span>앤서미(상담봇), 차트 등록, 재방문 안내 문자까지 이어서 씁니다.</span></li>
@@ -877,18 +881,6 @@ dialog.pay{border-radius:var(--rl)}
         </ul>
       </div>
       <p class="cost-r">분납은 선납금(0원부터)을 내고 나머지를 1·2·3년 동안 나눠 냅니다. 매달 금액과 해지 조건은 등급마다 "분납 프로그램 보기"에서 확인하실 수 있습니다.</p>
-      <details class="limits" id="upkeep-rule">
-        <summary>유지보수 규정 보기<span>무료로 해 드리는 일 · 장애가 나면 · 새 개발 견적</span></summary>
-        <ul>
-          <li><b>서버와 보안</b> 호스팅, SSL, 매일 백업, 보안 업데이트를 저희가 관리합니다.</li>
-          <li><b>오류 수정</b> 만들어 드린 기능이 제대로 작동하지 않으면 계약 기간 내내 무료로 고칩니다.</li>
-          <li><b>업데이트</b> 편집기·앤서미(상담봇)·리포트 개선은 추가 비용 없이 반영되고, 브라우저·휴대폰 업데이트로 깨지면 고칩니다.</li>
-          <li><b>차트 연동 유지</b> 연동 등급은 1stCRM 쪽 변경으로 연동이 멈추면 무료로 고칩니다.</li>
-          <li><b>장애 대응</b> 홈페이지가 열리지 않거나 문의가 접수되지 않으면 알게 된 뒤 2시간 안(휴일 포함), 일부 기능 오류는 1영업일 안, 화면 어긋남은 3영업일 안에 작업을 시작합니다.</li>
-          <li><b>새 개발</b> 새 기능·디자인 변경·새 외부 연동은 3영업일 안에 견적을 드리고, 승인하신 뒤에만 시작합니다. 처음 범위 안이면 견적 금액보다 더 받지 않습니다.</li>
-        </ul>
-        <p class="lim-n">영업일은 평일 오전 10시~오후 6시(공휴일 제외)입니다. 세부 조건은 계약서를 따릅니다.</p>
-      </details>
     </div>
   </div>
 </section>
@@ -904,7 +896,7 @@ dialog.pay{border-radius:var(--rl)}
       <article class="prod" data-p="chat" aria-labelledby="prod-chat">
         <img class="shot" src="img/answerme-inbox.webp" alt="앤서미(상담봇) 상담함 화면. AI가 홈페이지 방문자의 상담 예약 요청을 받고, 오른쪽에서 예약 승인·다른 시간 제안을 고르는 모습" width="1296" height="810" loading="lazy" decoding="async">
         <div class="prod-h">
-          <span class="prod-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.7A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12.2 11.5h.01M15.9 11.5h.01"/></svg></span>
+          <span class="prod-ic" aria-hidden="true">💬</span>
           <div class="prod-n"><h3 id="prod-chat">앤서미(상담봇)</h3><span class="where">홈페이지에서</span></div>
         </div>
         <p class="hook">어젯밤 문의, 누가 받았나요?</p>
@@ -919,9 +911,9 @@ dialog.pay{border-radius:var(--rl)}
         <p class="from"><span class="fl">월 요금</span><b>5만 원<small>부터</small></b><span class="ft">스타트 5만 · 그로스 10만 · 프로 15만 원</span></p>
       </article>
       <article class="prod" data-p="sms" aria-labelledby="prod-sms">
-        <div class="ph" aria-hidden="true"><b>IMG</b><span>문자 제안·승인 화면</span></div>
+        <img class="shot" src="img/sms-journey.jpg" alt="1stCRM 문자 여정 화면. 보톡스를 마지막으로 받은 분인지에 따라 Yes 13명·No 20명으로 나뉘고, 각각 다른 광고 문자가 준비된 모습" width="960" height="540" loading="lazy" decoding="async">
         <div class="prod-h">
-          <span class="prod-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect><path d="M9.5 8h5M9.5 11.5h3.5M11 18h2"/></svg></span>
+          <span class="prod-ic" aria-hidden="true">📩</span>
           <div class="prod-n"><h3 id="prod-sms">문자 자동화</h3><span class="where">1stCRM 차트에서</span></div>
         </div>
         <p class="hook">넉 달 전 환자, 기억하시나요?</p>
@@ -940,7 +932,7 @@ dialog.pay{border-radius:var(--rl)}
       <article class="prod" data-p="content" aria-labelledby="prod-content">
         <img class="shot" src="img/content-instagram.webp" alt="콘텐츠 관리 화면. AI가 만든 인스타그램 게시물이 확인 기다림·발행됨 상태와 올릴 날짜와 함께 정리된 모습" width="1404" height="878" loading="lazy" decoding="async">
         <div class="prod-h">
-          <span class="prod-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+          <span class="prod-ic" aria-hidden="true">✍️</span>
           <div class="prod-n"><h3 id="prod-content">콘텐츠 자동 생성·SNS 관리</h3><span class="where">블로그·인스타그램에서</span></div>
         </div>
         <p class="hook">지난주 블로그, 올리셨나요?</p>
